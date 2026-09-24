@@ -322,11 +322,23 @@
 .software {
 	.list {
 		--list-grid-row-gap: 1.5em;
+		--list-items-count: 4;
+		--list-column-count: 4;
+		grid-template-columns: repeat(4, max-content);
+		justify-content: space-between;
+
+		@container section-content (max-width: 38rem) {
+			--list-column-count: 2;
+			grid-template-columns: repeat(2, max-content);
+		}
 	}
 	.item {
 		display: flex;
 		align-items: center;
 		gap: 0.5em;
+	}
+	.item--stacked {
+		line-height: 1.05;
 	}
 	.icon {
 		inline-size: 2.5em;
