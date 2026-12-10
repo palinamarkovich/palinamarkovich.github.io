@@ -226,7 +226,9 @@ window.PORTFOLIO = {
       name: "Kirill Sakun",
       role: "Frontend developer",
       avatar: "img/review-kirill.jpg",
-      pull: null, // TODO: отзыв Кирилла (в main пока стоит текст Анатолия)
+      title: "Excellent designer-to-dev communication",   // заголовок строки отзыва
+      // подзаголовок — остальной текст отзыва
+      pull: "Great awareness of design decisions’ cost and very result-oriented. Would like to work on another project together.",
       text: []
     },
     {
