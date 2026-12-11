@@ -407,6 +407,10 @@ img { display: block; max-width: 100%; }
   .rv-q { font-size: 18px; }   /* на планшете и телефоне заголовки прежние */
   .rv-row { gap: 0 24px; }
   .rv-fold { grid-template-rows: 1fr; opacity: 1; transition: none; }
+  /* планшет и телефон: у отзывов никаких анимаций — строки не растут, не гаснут и не проявляются при прокрутке */
+  .rv-row, .rv-row.is-on { min-height: 0; transition: none; }
+  .rv-q { transition: none; }
+  .js .rv.reveal { opacity: 1; transform: none; transition: none; }
   .rv-w { opacity: 1; transform: none; transition: none; }
   .rv-q { color: var(--ink); }
   .rv-ph { grid-column: 1; grid-row: 1 / span 3; display: grid; place-items: center; width: 100%; aspect-ratio: 1; overflow: hidden; background: var(--bg); color: var(--ink-70); font-size: var(--t3); }

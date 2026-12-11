@@ -155,6 +155,7 @@
   const stackOff = matchMedia('(prefers-reduced-motion: reduce)');
   // телефон: высокая карточка прилипает, когда показалась целиком; невысокая — под полосой ссылок
   const stackPhone = matchMedia('(max-width: 680px)');
+  const stackNarrow = matchMedia('(max-width: 960px), (pointer: coarse)');
   const stackTops = () => stack.forEach(c => {
     if (!stackPhone.matches) { c.style.removeProperty('--stk'); return; }
     const gap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gap')) || 8;
@@ -180,7 +181,9 @@
     kids.forEach(k => { k.style.translate = ''; });
     spacer.style.height = '0px';
     sm = null;
-    if (stackOff.matches || stack.length < 2) return;
+    // замедление секции — только на вебе с мышью: на телефоне и планшете оно спорит с липкими карточками и панелью адреса,
+    // карточки дрожат, а высота распорки меняется на ходу и страница ниже прыгает. Там карточки едут 1:1, как обычная прокрутка
+    if (stackOff.matches || stack.length < 2 || stackNarrow.matches) return;
     // естественные позиции — без прилипания
     stack.forEach(c => { c.style.position = 'relative'; c.style.top = 'auto'; });
     // offsetTop, а не getBoundingClientRect: на карточках ещё может висеть сдвиг появления (.reveal, 14px)
@@ -228,7 +231,14 @@
   };
   const stackQueue = () => { if (!stackTick) { stackTick = true; requestAnimationFrame(stackScroll); } };
   addEventListener('scroll', stackQueue, { passive: true });
-  addEventListener('resize', () => { stackTops(); stackMeasure(); stackQueue(); });
+  // на телефоне панель адреса при прокрутке прячется и меняет высоту окна: такой resize не пересчитывает раскладку,
+  // иначе липкие места карточек и распорка меняются на ходу и страница дёргается
+  let stackW = innerWidth, stackH = innerHeight;
+  addEventListener('resize', () => {
+    if (innerWidth === stackW && Math.abs(innerHeight - stackH) < 120) { stackQueue(); return; }
+    stackW = innerWidth; stackH = innerHeight;
+    stackTops(); stackMeasure(); stackQueue();
+  });
   addEventListener('load', () => { stackTops(); stackMeasure(); stackQueue(); });
   stackTops();
   stackMeasure();
@@ -249,7 +259,12 @@
     root.classList.toggle('cards-stack', over);
   };
   let fitTick = 0;
-  addEventListener('resize', () => { cancelAnimationFrame(fitTick); fitTick = requestAnimationFrame(() => { cardFit(); stackTops(); stackMeasure(); stackQueue(); }); });
+  let fitW = innerWidth, fitH = innerHeight;
+  addEventListener('resize', () => {
+    if (innerWidth === fitW && Math.abs(innerHeight - fitH) < 120) return;   // только панель адреса на телефоне — раскладка та же
+    fitW = innerWidth; fitH = innerHeight;
+    cancelAnimationFrame(fitTick); fitTick = requestAnimationFrame(() => { cardFit(); stackTops(); stackMeasure(); stackQueue(); });
+  });
   cardFit();
   stackTops();
   stackMeasure();
@@ -452,7 +467,8 @@
     e.currentTarget.setAttribute('aria-expanded', open);
     if (!open && r.getBoundingClientRect().top < 0) r.scrollIntoView({ block: 'start' });   // свернули, а начало отзыва ушло вверх — возвращаем к нему
   }));
-  addEventListener('resize', rvClamp);
+  let rvW = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== rvW) { rvW = innerWidth; rvClamp(); } });   // пересчёт только при смене ширины, не от панели адреса
   document.fonts && document.fonts.ready.then(rvClamp);
   rvClamp();
   const rvImgs = [...rvBox.querySelectorAll('.rv-img')];
@@ -471,6 +487,7 @@
   };
   new ResizeObserver(rvPlace).observe(rvBox);   // при смене ширины заголовки переносятся иначе — пересчёт (то же значение не перезапускает анимацию)
   const rvOn = i => {
+    if (rvPhone.matches) return;   // планшет и телефон: все отзывы развёрнуты, ничего не переключается и не анимируется
     if (i === rvAt) return;
     rvAt = i;
     rvRows.forEach((r, k) => r.classList.toggle('is-on', k === i));
