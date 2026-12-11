@@ -141,9 +141,9 @@
       <span class="card-ov" aria-hidden="true"></span>
       </div>
     </article>`;
-  /* под крупными кейсами — одна плашка «See all works»: ведёт на страницу со всеми работами */
+  /* под крупными кейсами — одна плашка «See all works»: открывает первый кейс, слева на его странице — список всех работ */
   $('#cases').innerHTML = all.filter(p => !p.personal).map(p => card(p, all.indexOf(p))).join('') +
-    `<a class="see-all reveal" href="works.html"><span class="see-all-t">See all works <span class="see-all-n">${all.length}</span></span><span class="sl-btn" aria-hidden="true">→</span></a>`;
+    `<a class="see-all reveal" href="${caseUrl(all[0].id)}"><span class="see-all-t">See all works <span class="see-all-n">${all.length}</span></span><span class="sl-btn" aria-hidden="true">→</span></a>`;
 
   /* ---------- крупные карточки ложатся стопкой: следующая наезжает, предыдущая уходит вглубь ---------- */
   // прилипшая карточка уменьшается до 0.7, заваливается назад на 30°, слегка поворачивается и темнеет,
@@ -168,6 +168,9 @@
   const casesEl = $('#cases');
   const spacer = document.createElement('div');
   spacer.setAttribute('aria-hidden', 'true');
+  // последняя карточка и «See all works» в конце сдвинуты вниз на место распорки, а распорка идёт позже в DOM и лежит поверх них —
+  // без этого она перехватывала клики, и последняя карточка с кнопкой не нажимались
+  spacer.style.pointerEvents = 'none';
   casesEl.append(spacer);
   let sm = null;   // замеры: естественные позиции карточек, где начинается и кончается замедление
   const stackMeasure = () => {

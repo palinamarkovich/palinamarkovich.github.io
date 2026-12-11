@@ -220,7 +220,7 @@ img { display: block; max-width: 100%; }
 .cards-stack .card-media { order: 2; }   /* на узком экране сначала описание, обложка под ним */
 .card-media > * { position: absolute; inset: 0; }
 .card-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .8s var(--ease); }
-@media (hover: hover) and (pointer: fine) { .card:has(.card-open:hover) .card-media img { transform: scale(1.03); } }   /* обложка увеличивается только при наведении на стрелку, не на всю карточку */
+@media (hover: hover) and (pointer: fine) { .card:hover .card-media img { transform: scale(1.03); } }   /* вся карточка — ссылка на кейс: обложка увеличивается при наведении на любое место карточки */
 /* обложка уменьшена внутри карточки: поля 12px слева, сверху и снизу; справа к ней примыкает текст */
 .card { --mt: 12px; --mr: 0px; --mb: 12px; --ml: 12px; }
 .card-media { background: none; clip-path: inset(var(--mt) var(--mr) var(--mb) var(--ml)); }   /* увеличение при наведении не вылезает на поля */
@@ -265,12 +265,12 @@ img { display: block; max-width: 100%; }
 .card .card-open { background: none; color: rgb(var(--card-fg)); font-size: 24px; font-weight: 400; justify-content: flex-end; }   /* только стрелка, без плашки; цвет текста карточки, кнопка 40×40 для нажатия, стрелка у правого края */
 .card .card-open span { transition: translate .2s var(--ease), color .2s; }
 .card-brand { display: flex; align-items: center; gap: 8px; min-width: 0; }   /* лого, компания и тип — без плашки, лого по левому краю текста */
-@media (hover: hover) and (pointer: fine) { .card .card-open:hover span { color: var(--red); translate: 4px 0; } }   /* наведение на стрелку: краснеет и чуть сдвигается вправо */
+@media (hover: hover) and (pointer: fine) { .card:hover .card-open span { color: var(--red); translate: 4px 0; } }   /* наведение на любое место карточки: стрелка краснеет и чуть сдвигается вправо */
 
 /* ---------- Лента квадратных кейсов после крупных: горизонтальный скролл ---------- */
 /* зазоры ленты: между плашками и от крупных карточек, кратно 4 */
 #cases { --sgap: 16px; --sgap-y: 36px; }
-.card:has(+ .see-all) { margin-bottom: var(--gap); }
+.card:has(+ .see-all) { margin-bottom: 8px; }   /* «See all works» вплотную к последней карточке */
 /* страница всех работ: карточки просто списком, без стопки */
 .works .card { position: relative; top: auto; }
 .works .cs-head { padding-top: 48px; }
