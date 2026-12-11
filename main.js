@@ -91,7 +91,9 @@
       });
       const res = await r.json().catch(() => ({}));
       if (!r.ok || !res.success) throw new Error(res.message || r.status);
-      letter.innerHTML = `<p class="lt-text lt-thanks" role="status" tabindex="-1">Thank you, ${ltEsc(v.name)}. I’ll write back soon.</p>`;
+      // письмо ушло: благодарность от первого лица (я, а не «мы»), рамка карточки становится зелёной
+      letter.innerHTML = `<p class="lt-text lt-thanks" role="status" tabindex="-1">Thank you, ${ltEsc(v.name)}! Your letter is in my inbox. I’ll read it and write back to you soon.</p>`;
+      letter.closest('.side-intro')?.classList.add('is-sent');
       letter.firstElementChild.focus();
     } catch {
       // не ушло: поля остаются заполненными, рядом — прямой адрес

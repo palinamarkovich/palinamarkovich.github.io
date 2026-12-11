@@ -129,7 +129,8 @@ img { display: block; max-width: 100%; }
 }
 .side > * { position: relative; z-index: 1; }
 /* «Hello…» — в прямоугольной красной пунктирной рамке на любом экране: от краёв колонки сверху, слева и справа по 8px, текст остаётся на своём месте */
-.side-intro { margin: calc(8px - var(--gutter)) calc(8px - var(--gutter)) 0; padding: calc(var(--gutter) - 9px); border: 1px dashed var(--red); }
+.side-intro { margin: calc(8px - var(--gutter)) calc(8px - var(--gutter)) 0; padding: calc(var(--gutter) - 9px); border: 1px dashed var(--red); transition: border-color .4s var(--ease); }
+.side-intro.is-sent { border-color: #22a355; }   /* письмо отправлено — зелёная пунктирная рамка (тот же зелёный, что у точки коммерческих проектов) */
 @media (min-width: 961px) {
   .side-intro + .toc { margin-block: auto; }   /* барабан навигации — посередине между карточкой письма и ссылками */
   .toc + .side-cta { margin-top: 0; }   /* ссылки и свитч — внизу колонки: их прижимает нижний auto-отступ барабана */
