@@ -17,6 +17,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # The portfolio in the repository root is plain HTML/CSS/JS and is published as is.
+  # The CV page in cv/ is built with Vite and published at /cv/.
   build:
     runs-on: ubuntu-latest
     steps:
@@ -28,11 +30,19 @@ jobs:
         with:
           node-version: 20
 
-      - name: Install dependencies
-        run: npm install
+      - name: Build CV page
+        working-directory: cv
+        run: |
+          npm install
+          npm run build
 
-      - name: Build
-        run: npm run build
+      - name: Assemble site
+        run: |
+          mkdir _site
+          rsync -a ./ _site/ \
+            --exclude '.git' --exclude '.github' --exclude '.claude' \
+            --exclude '.gitignore' --exclude '_site' --exclude 'cv'
+          cp -R cv/dist _site/cv
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
@@ -40,7 +50,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: _site
 
   deploy:
     needs: build

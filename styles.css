@@ -1,0 +1,802 @@
+/* =========================================================
+   Palina Markovich — concept C
+   Система концепта B (шапки разделов, одна ось карточек, отступы)
+   + красный вход в колонке + подробности кейса в модальном окне.
+   Светлая тема, белые подложки без скруглений, два шрифта от Collletttivo (SIL OFL): заголовки — Ortica Linear (300, 400, 700; 500 браузер берёт из 400), набор — Ronzino (400, 500, 700).
+   ========================================================= */
+
+@font-face { font-family: "Ronzino"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/Ronzino-Regular.woff2) format("woff2"); }
+@font-face { font-family: "Ronzino"; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/Ronzino-Medium.woff2) format("woff2"); }
+@font-face { font-family: "Ronzino"; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/Ronzino-Bold.woff2) format("woff2"); }
+@font-face { font-family: "Ronzino"; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/Ronzino-Oblique.woff2) format("woff2"); }
+@font-face { font-family: "Ronzino"; font-style: italic; font-weight: 500; font-display: swap; src: url(fonts/Ronzino-MediumOblique.woff2) format("woff2"); }
+@font-face { font-family: "Ronzino"; font-style: italic; font-weight: 700; font-display: swap; src: url(fonts/Ronzino-BoldOblique.woff2) format("woff2"); }
+@font-face { font-family: "Ortica"; font-style: normal; font-weight: 300; font-display: swap; src: url(fonts/OrticaLinear-Light.woff2) format("woff2"); }
+@font-face { font-family: "Ortica"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/OrticaLinear-Regular.woff2) format("woff2"); }
+@font-face { font-family: "Ortica"; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/OrticaLinear-Bold.woff2) format("woff2"); }
+
+:root {
+  /* нейтральная палитра Oimachi (oimachi.co: --neutral-20…90), акцент — фирменный красный */
+  --bg: #f0f0f0;                     /* neutral-20: фон страницы */
+  --panel: #ffffff;                  /* белые поверхности: карточки, отзывы, модалка */
+  --card: #212020;                   /* neutral-90: плитки-заглушки вместо картинок */
+  --ink: #272727;                    /* текст */
+  --black: #000000;                  /* чёрные элементы: кнопки, иконки, маркеры, линии */
+  --ink-70: #383735;                 /* neutral-80: текст описаний */
+  --ink-50: #696764;                 /* neutral-70: мета и подписи, ≥5:1 на фоне */
+  --line: #dfdfdf;                   /* neutral-30: тонкие линии */
+  --line-2: #c9c8c6;                 /* neutral-40: рамки тегов */
+  --scrim: rgba(33, 32, 32, .5);
+
+  --green: #0b7a2b;                  /* тёмно-зелёный: тег «Available», 5.3:1 на белом */
+  --red: #dc1f1f;                    /* акцент: красный #dc1f1f, белый на нём — 4.9:1 */
+  --card-bg: #1d1d1d;                /* крупные карточки кейсов — чёрные, не акцент */
+  --card-fg: 255 255 255;            /* текст на карточках (RGB для прозрачностей) */
+  --red-text: #dc1f1f;               /* акцентный текст: тот же цвет, 4.9:1 на белом */
+  --on-red: #ffffff;                 /* белый на акценте */
+
+  --gutter: 24px;
+  --gap: 12px;                       /* расстояние между белыми подложками, как у референса */
+  --r: 0;                            /* без скруглений */
+  --r-in: 0;
+  --side: 380px;
+  --ease: cubic-bezier(.23, 1, .32, 1);
+  --font: "Ronzino", "Helvetica Neue", Arial, sans-serif;
+  --font-head: "Ortica", Georgia, serif;
+  /* шрифтовая шкала: мелкие подписи 13px, дальше ×1.4–2; основной текст 16–17px вне шкалы */
+  --t1: 13px; --t2: 18px; --t3: 34px; --t4: 68px;
+}
+
+/* ---------- тёмная тема: те же токены, тёмные значения; включает theme.js ---------- */
+:root { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000000;                     /* фон страницы: чистый чёрный */
+  --panel: #111111;                  /* поверхности: колонка, отзывы — графит, заметно светлее фона */
+  --card: #262626;                   /* плитки-заглушки, фон лого */
+  --ink: #ffffff;                    /* текст: белый, 19:1 на панели */
+  --black: #ffffff;                  /* «чёрные» элементы становятся светлыми: кнопки, маркеры, линии */
+  --ink-70: #d6d6d6;                 /* описания: 14:1 */
+  --ink-50: #a8a8a8;                 /* мета и подписи: 8:1 на панели */
+  --line: #2a2a2a;
+  --line-2: #4a4a4a;
+  --scrim: rgba(0, 0, 0, .6);
+  --green: #4cc475;
+  --card-bg: #ffffff;                /* карточки кейсов белые: та же логика — контраст к странице */
+  --card-fg: 0 0 0;
+  --red-text: #ff6b6b;               /* красный текст светлее, чтобы читался на тёмном: 6:1 */
+}
+:root[data-theme="dark"] .cs-bar.is-stuck { background: rgb(0 0 0 / .55); }
+:root[data-theme="dark"] .cs-bar.is-stuck .cs-meta { background: rgb(17 17 17 / .5); border-bottom-color: rgb(255 255 255 / .06); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { :root[data-theme="dark"] .cs-bar.is-stuck { background: rgb(0 0 0 / .92); } :root[data-theme="dark"] .cs-bar.is-stuck .cs-meta { background: rgb(17 17 17 / .9); } }
+body { transition: background-color .25s ease, color .25s ease; }
+/* свитч темы: в правом верхнем углу экрана; два квадрата — солнце и луна, под выбранным едет плашка */
+.theme-sw { position: fixed; z-index: 60; top: calc(var(--gap) + 12px); right: calc(var(--gap) + 12px); display: flex; align-items: baseline; gap: 4px; padding: 4px 0; background: none; font-size: 16px; line-height: 1.2; color: var(--ink-50); }   /* просто текст «Light / Dark» */
+.theme-sw-i { transition: color .2s; }
+.theme-sw[aria-checked="false"] .theme-sw-i:first-child, .theme-sw[aria-checked="true"] .theme-sw-i:last-child { color: var(--ink); }   /* выбранная тема — основным цветом */
+@media (hover: hover) and (pointer: fine) { .theme-sw[aria-checked="false"]:hover .theme-sw-i:last-child, .theme-sw[aria-checked="true"]:hover .theme-sw-i:first-child { color: var(--red-text); } }
+.side-cta > .theme-sw--cta { position: relative; top: auto; right: auto; z-index: auto; margin-right: auto; }   /* внизу колонки: свитч слева, ссылки справа */
+.side-cta:has(> .theme-sw--cta) { align-items: center; }   /* в углу левой колонки, по строке «Hello,» */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: var(--gap); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.45 var(--font); text-wrap: pretty;   /* межстрочный 140%, перенос без висячих слов */ -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { font-family: var(--font-head); --ls: -.02em; text-transform: uppercase; }   /* заголовки — Ortica капсом, трекинг -2%; весь остальной текст — Ronzino */
+/* заголовки Ortica — Regular 400, без жирного: иерархия размером */
+body, body * { letter-spacing: var(--ls, -.01em); }   /* трекинг -1% для всего текста, мелкие подписи (--ls) — без трекинга */
+h1, h2, h3, h4, p, ol, ul, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+img { display: block; max-width: 100%; }
+/* контентные фото — тонкая обводка внутрь чистым чёрным/белым на 10%, чтобы светлые и тёмные снимки не сливались с фоном; логотипы и аватарки без неё */
+:root { --img-outline: oklch(0 0 0 / .1); }
+:root[data-theme="dark"] { --img-outline: oklch(1 0 0 / .1); }
+.card-media img, .cs-media img, .cs-wide img, .xp-img-in img, .xp-m-shot img, .ab-frame img { outline: 1px solid var(--img-outline); outline-offset: -1px; }
+/* кнопки со своим состоянием нажатия — без серой вспышки iOS поверх */
+.card-open, .sl-btn, .sq-open, .cs-plate, .theme-sw, .card, .sq { -webkit-tap-highlight-color: transparent; }
+::selection { background: var(--red); color: var(--on-red); }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
+/* ---------- Кружок: сплошная красная точка, без обводки ---------- */
+.dot { --dot: var(--red); display: inline-block; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--dot); }
+.dot--ink { --dot: var(--black); }
+/* тип проекта: свои цвета, не акцентный красный и не зелёный статуса */
+.dot--com { --dot: #22a355; }   /* коммерческий — зелёный (средний тон: виден и на тёмных карточках, и на светлом) */
+.dot--own { --dot: #3b82f6; }   /* личный — синий */
+/* точка в теге типа проекта: меньше и с лёгким блюром */
+.k .dot { width: 6px; height: 6px; filter: blur(.2px); }   /* лёгкое смягчение края, без размытого пятна */
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.skip { position: absolute; left: 16px; top: -100px; z-index: 100; padding: 12px 16px; background: var(--black); color: var(--bg); }
+.skip:focus { top: 16px; }
+.link { color: var(--ink); border-bottom: 1px solid var(--line-2); transition: color .2s, border-color .2s; }
+@media (hover: hover) and (pointer: fine) { .link:hover { color: var(--red-text); border-color: currentColor; } }
+
+.layout { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); gap: var(--gap); padding: var(--gap); min-height: 100dvh; }
+
+/* ---------- Колонка слева (как в B), белая подложка ---------- */
+.side {
+  --s-fg: var(--ink); --s-fg-2: var(--ink-70); --s-fg-3: var(--ink-50);
+  --s-line: var(--line); --s-mark: var(--red);
+  --s-btn-bg: var(--black); --s-btn-fg: var(--bg); --s-btn-line: var(--line-2);
+  position: sticky; top: var(--gap); height: calc(100dvh - var(--gap) * 2);
+  display: flex; flex-direction: column; gap: 40px;
+  padding: var(--gutter);
+  background: var(--panel); color: var(--s-fg);
+  border-radius: var(--r);
+  overflow-y: auto; overscroll-behavior: contain;   /* докрутив панель до конца, страница за ней не едет */
+}
+.side > * { position: relative; z-index: 1; }
+/* «Hello…» — в прямоугольной красной пунктирной рамке на любом экране: от краёв колонки сверху, слева и справа по 8px, текст остаётся на своём месте */
+.side-intro { margin: calc(8px - var(--gutter)) calc(8px - var(--gutter)) 0; padding: calc(var(--gutter) - 9px); border: 1px dashed var(--red); }
+@media (min-width: 961px) {
+  .side-intro + .toc { margin-block: auto; }   /* барабан навигации — посередине между карточкой письма и ссылками */
+  .toc + .side-cta { margin-top: 0; }   /* ссылки и свитч — внизу колонки: их прижимает нижний auto-отступ барабана */
+}
+.side-top { display: flex; font-size: var(--t1); --ls: 0; }   /* верх колонки на странице кейса: «← All work» */
+.status { display: inline-flex; align-items: center; gap: 8px; }
+.status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* письмо: одно крупное предложение, поля без рамки — только линия снизу */
+.letter { position: relative; font-size: var(--t2); font-weight: 500; line-height: 1.4; letter-spacing: -.01em; color: var(--ink); }   /* как названия маленьких карточек (ArtPass): 18px, 500 */
+.lt-text { line-height: 1.4; }
+.lt-text + .lt-text { margin-top: 24px; }   /* между абзацами */
+.lt-hi + .lt-text { margin-top: 0; }   /* после «Hello,» — как перевод строки внутри абзаца */
+.lt-text:has(.lt-f) { color: color-mix(in srgb, var(--ink) 70%, transparent); font-weight: 400; }   /* «I can make them for…» — текст на 70% и regular; поля ввода на 100%, тоже regular */
+/* поле ровно в высоту строки и без системного вида: строки с полями не раздвигаются (Safari) */
+.lt-f { display: inline-block; max-width: 100%; height: 1.4em; vertical-align: top; }
+.lt-f input {
+  -webkit-appearance: none; appearance: none; display: block; height: 1.4em; margin: 0; max-width: 100%; padding: 0 2px; border: 0; border-radius: 0; background: none;
+  font: inherit; letter-spacing: inherit; line-height: inherit; color: var(--ink);
+  box-shadow: inset 0 -1px var(--black); transition: box-shadow .2s; outline: none;   /* линия — 100% */
+}
+.lt-f input::placeholder { color: var(--ink); opacity: .4; }   /* подсказка — 40% */
+@media (hover: hover) and (pointer: fine) { .lt-f input:hover { box-shadow: inset 0 -2px var(--red); } }   /* наведение — красная линия */
+.lt-f input:focus-visible, .lt-f input:focus { box-shadow: inset 0 -2px var(--black); }
+/* ошибка — после первой попытки отправки: линия краснеет */
+.lt-f.is-bad input { box-shadow: inset 0 -1px var(--red); }
+.lt-f.is-bad input:focus { box-shadow: inset 0 -2px var(--red); }
+.lt-sizer { position: absolute; left: 0; top: 0; visibility: hidden; white-space: pre; padding: 0 2px; pointer-events: none; font-weight: 400; }   /* меряет ширину полей тем же начертанием */
+/* кнопка письма — как остальные текстовые кнопки (Email, Telegram, CV): 14px, тонкая линия снизу */
+.lt-send { display: block; margin-top: 16px; font-size: 16px; font-weight: 400; letter-spacing: -.01em; line-height: 1.4; color: var(--ink); border-bottom: 1px solid var(--line-2); transition: color .2s, border-color .2s, opacity .2s; }
+.lt-send[aria-disabled="true"] { opacity: .35; cursor: default; }
+@media (hover: hover) and (pointer: fine) { .lt-send:not([aria-disabled="true"]):hover { color: var(--red-text); border-color: currentColor; } }
+.lt-err { margin-top: 12px; font-size: 16px; line-height: 1.4; color: var(--red-text); }
+
+/* навигация — барабан (wheel picker): стрелка стоит на месте, разделы прокручиваются мимо неё.
+   --d — расстояние пункта от центра в строках (дробное, пока барабан едет), --ad — оно же по модулю; считает main.js.
+   Чем дальше от центра — тем сильнее завален назад, бледнее и размытее */
+.toc { --row: 36px; position: relative; flex: none; height: calc(var(--row) * 5); perspective: 520px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
+.toc a { position: absolute; left: 34px; right: 0; top: 50%; height: var(--row); margin-top: calc(var(--row) / -2);
+  display: flex; align-items: center; white-space: nowrap;
+  font-family: var(--font-head); font-size: 26px; line-height: 1; text-transform: uppercase; --ls: -.02em; color: var(--s-fg-3);
+  transform-origin: 0 50%;
+  transform: translateY(calc(var(--d, 0) * var(--row))) rotateX(calc(var(--d, 0) * -24deg));
+  opacity: calc(1 - var(--ad, 0) * .28); filter: blur(calc(var(--ad, 0) * 1.6px));
+  transition: color .2s; will-change: transform, filter; }
+.toc a i { display: none; }
+.toc a.is-on { color: var(--s-fg); }
+@media (hover: hover) and (pointer: fine) { .toc a:hover { color: var(--red-text); opacity: 1; filter: none; } }   /* под курсором пункт резкий и красный */
+.toc-arrow { position: absolute; left: 0; top: 50%; translate: 0 -50%; font-size: 22px; line-height: 1; color: var(--s-fg); pointer-events: none; }
+
+.toc { margin-block: auto; }   /* барабан — посередине колонки между письмом и ссылками */
+.side-cta { display: flex; gap: 8px; }
+/* ссылки внизу панели — в стиле ссылок «See case» / «Certificate ↗» из опыта */
+.btn-t { font-size: 16px; color: var(--ink); border-bottom: 1px solid var(--line-2); transition: color .2s, border-color .2s; }
+@media (hover: hover) and (pointer: fine) { .btn-t:hover { color: var(--red-text); border-color: currentColor; } }
+/* колонка «Hello» на планшете и телефоне — как на вебе: белая подложка, текст тёмный, письмо в красной пунктирной рамке (заливки нет) */
+/* стрелки ↗ берутся из запасного шрифта — держим их в высоте строки, чтобы не обрезались */
+.btn-t span[aria-hidden], .lt-send span[aria-hidden], .link span[aria-hidden] { display: inline-block; line-height: 1; }
+
+/* ---------- Основная колонка ---------- */
+.main { position: relative; min-width: 0; }
+.fade-sentinel { position: absolute; top: 0; left: 0; width: 1px; height: 55vh; pointer-events: none; }
+.sec { padding-bottom: 40px; }   /* отступ между разделами: 40px */
+/* первый экран целиком под About, кейсы начинаются ниже сгиба. Для 70% экрана — 70dvh */
+#about { min-height: calc(100dvh - var(--gap) * 2); padding-bottom: 0; margin-bottom: 40px; display: flex; flex-direction: column; }
+/* заголовок раздела остаётся только для экранных читалок */
+/* заголовок раздела: крупные плотные капслоком, как в референсе; номер {01} мелко сверху справа от слова */
+.sec-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* заголовки разделов скрыты, остаются для экранных читалок */
+.sec-head h2 { display: flex; align-items: flex-start; gap: 4px; font-size: var(--t2); font-weight: 500; line-height: 1.4; letter-spacing: -.02em; color: var(--ink); }   /* как текст в левой панели: 18px, 500, обычный регистр */
+.sec-n { margin-top: .1em; font-size: var(--t1); line-height: 1; letter-spacing: 0; color: var(--ink-50); font-variant-numeric: tabular-nums; }
+
+/* ---------- Карточки работ: у всех одна ось, картинка 5 / текст 7 ---------- */
+/* сетка карточки кейса: фото 5 из 12, её же берёт раздел опыта */
+:root { --case-cols: minmax(0, 5fr) minmax(0, 7fr); }
+/* стопка: карточки прилипают к верху, следующая наезжает; внутренний слой уходит вглубь (наклон задаёт скрипт) */
+.card { position: sticky; top: var(--gap); perspective: 250vw; margin-bottom: var(--gap); cursor: pointer; }
+.card:has(+ .see-all) { position: relative; top: auto; }   /* последняя не прилипает и не сдвигается: плашка «See all works» идёт сразу за ней */
+#cases > :not(.card) { position: relative; }   /* лента и стрелки поверх прилипших карточек */
+.card-in { position: relative; display: grid; grid-template-columns: var(--case-cols); background: var(--panel); border-radius: var(--r); overflow: hidden; transform-origin: 50% 10%; will-change: transform; }
+.card-ov { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+.card-media { position: relative; align-self: start; overflow: hidden; background: var(--card); }
+/* высоту рамки задаёт распорка: сама картинка (рамка минус поля 12px) — ровно в пропорции обложки 1230×1350, без обрезки */
+.card-media::before { content: ""; display: block; padding-top: calc((100% - var(--ml) - var(--mr)) * 1350 / 1230 + var(--mt) + var(--mb)); }
+.card-body { contain: size; }   /* текст не растягивает карточку: её высоту задаёт обложка */
+.cards-stack .card-in { grid-template-columns: 1fr; }   /* текст не влез в высоту обложки (main.js): обложка над текстом */
+.cards-stack .card-body { contain: none; }
+.cards-stack .card-media { order: 2; }   /* на узком экране сначала описание, обложка под ним */
+.card-media > * { position: absolute; inset: 0; }
+.card-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .8s var(--ease); }
+@media (hover: hover) and (pointer: fine) { .card:hover .card-media img { transform: scale(1.03); } }   /* вся карточка — ссылка на кейс: обложка увеличивается при наведении на любое место карточки */
+/* обложка уменьшена внутри карточки: поля 12px слева, сверху и снизу; справа к ней примыкает текст */
+.card { --mt: 12px; --mr: 0px; --mb: 12px; --ml: 12px; }
+.card-media { background: none; clip-path: inset(var(--mt) var(--mr) var(--mb) var(--ml)); }   /* увеличение при наведении не вылезает на поля */
+.card-media > *, .card-media img { inset: auto; top: var(--mt); left: var(--ml); width: calc(100% - var(--ml) - var(--mr)); height: calc(100% - var(--mt) - var(--mb)); background: var(--card); }
+.cards-stack .card { --mt: 0px; --mr: 12px; }   /* обложка под текстом — поля слева, справа и снизу */
+.ph { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; font-size: var(--t1); --ls: 0; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: #fff; }
+.card-body { display: flex; flex-direction: column; padding: 28px; min-width: 0; }
+.card-body h3 { margin-top: 72px; }   /* от лого и кнопки до заголовка — 72px (было 24, ×3) */
+.card-sum { margin-top: 12px; }        /* от заголовка до описания — вдвое меньше */
+.card-top { display: flex; justify-content: space-between; gap: 12px; font-size: var(--t1); --ls: 0; color: var(--ink-70); }
+.card-top .k { display: flex; align-items: center; gap: 4px; }
+/* логотип кейса: скруглённая плитка, как в списке референса */
+.card-id { display: flex; align-items: center; gap: 8px; }   /* лого, проект и кнопка — по центру кнопки; от лого до текста 8px */
+.card .card-id { padding-bottom: 20px; border-bottom: 1px solid rgb(var(--card-fg) / .2); }   /* линия под строкой с лого и кнопкой, над заголовком */
+.card-id .logo { width: 38px; height: 38px; font-size: var(--t1); --ls: 0; }   /* логотип высотой с тег + название */
+.logo { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; background: var(--lg, var(--card)); color: var(--lg-fg, #fff); font-size: var(--t1); --ls: 0; font-weight: 600; letter-spacing: 0; }
+.logo img { width: calc(100% * var(--lg-s, 1)); height: calc(100% * var(--lg-s, 1)); object-fit: cover; }   /* scale в content.js уменьшает картинку внутри круга */
+.logo--sm { width: 27px; height: 27px; }
+.sq .logo { width: 42px; height: 42px; }   /* логотип высотой с название + тег (21.6 + 2 + 18.6) */
+.card-who { display: grid; gap: 4px; min-width: 0; line-height: 1.3; }
+.card-who b { font-size: 17px; font-weight: 500; color: var(--ink); }
+.card-who .k { display: flex; align-items: center; gap: 4px; font-size: var(--t1); --ls: 0; color: var(--ink-70); }
+.card-id .card-open { margin-left: auto; }   /* кнопка кейса — только стрелка в квадрате 40px, в правом верхнем углу */
+.card h3 { max-width: 520px; font-size: var(--t3); font-weight: 400; letter-spacing: -.02em; line-height: 1.08; text-wrap: pretty; }   /* заголовок кейса везде в две строки */
+.card-sum { color: var(--ink-70); max-width: 56ch; }
+/* теги с изломом: квадрат внизу слева, короткая линия вправо и вверх до верха подписи; линия уходит чуть ниже текста */
+/* теги как у Fenwick Iribarren: сплошная светлая плашка без скругления, мелкие заглавные светлым начертанием; при наведении инвертируются */
+.tags { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.card .tags { margin-top: auto; padding-top: 20px; gap: 8px; }   /* теги прижаты к низу карточки; в две строки — по вертикали и горизонтали поровну 8px */
+.tags li { padding: 8px 12px; background: var(--bg); font-size: var(--t1); --ls: 0; line-height: 1; font-weight: 300; text-transform: uppercase; color: var(--ink); }
+.tags .tag-year { color: var(--red-text); font-variant-numeric: tabular-nums; }   /* год — красным */
+.card-open { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border-radius: var(--r-in); background: var(--black); color: var(--panel); font-size: var(--t1); --ls: 0; font-weight: 500; transition: background-color .2s, transform .16s var(--ease); }
+.card-open:active { transform: scale(.97); }
+.card-parts { font-size: var(--t1); --ls: 0; color: var(--ink-50); }
+/* большие кейсы — чёрная заливка: текст белый, вторичный — белым на 70%, теги и кнопка инвертированы */
+/* карточки кейсов — всегда контраст к странице: в светлой теме чёрные с белым текстом, в тёмной — белые с чёрным */
+.card-in { background: var(--card-bg); color: rgb(var(--card-fg)); }
+.card h3, .card .card-who b { color: rgb(var(--card-fg)); }
+.card .card-sum, .card .card-who .k { color: rgb(var(--card-fg) / .7); }
+.card .tags li { background: rgb(var(--card-fg) / .08); color: rgb(var(--card-fg) / .6); }   /* теги — на 8% цвета текста, текст на 60% */
+.card .tags .tag-year { color: rgb(var(--card-fg)); }   /* год — на 100% */
+.card .card-open { background: none; color: rgb(var(--card-fg)); font-size: 24px; font-weight: 400; justify-content: flex-end; }   /* только стрелка, без плашки; цвет текста карточки, кнопка 40×40 для нажатия, стрелка у правого края */
+.card .card-open span { transition: translate .2s var(--ease), color .2s; }
+.card-brand { display: flex; align-items: center; gap: 8px; min-width: 0; }   /* лого, компания и тип — без плашки, лого по левому краю текста */
+@media (hover: hover) and (pointer: fine) { .card:hover .card-open span { color: var(--red); translate: 4px 0; } }   /* наведение на любое место карточки: стрелка краснеет и чуть сдвигается вправо */
+
+/* ---------- Лента квадратных кейсов после крупных: горизонтальный скролл ---------- */
+/* зазоры ленты: между плашками и от крупных карточек, кратно 4 */
+#cases { --sgap: 16px; --sgap-y: 36px; }
+.card:has(+ .see-all) { margin-bottom: 8px; }   /* «See all works» вплотную к последней карточке */
+/* страница всех работ: карточки просто списком, без стопки */
+.works .card { position: relative; top: auto; }
+.works .cs-head { padding-top: 48px; }
+/* «See all works»: белая плашка во всю ширину, справа стрелка в квадрате, при наведении — акцент */
+.see-all { position: relative; display: flex; align-items: center; justify-content: center; gap: 16px; padding: 20px 28px; background: var(--red); }     /* акцентная кнопка на всю ширину контента на всех экранах: текст по центру, стрелка у правого края */
+.see-all .sl-btn { position: absolute; right: 28px; top: 50%; translate: 0 -50%; }
+.see-all-t { font-size: var(--t2); font-weight: 500; letter-spacing: -.01em; line-height: 1.2; color: var(--on-red); }
+.see-all-n { margin-left: 4px; font-size: var(--t1); font-weight: 400; color: rgba(255, 255, 255, .6); vertical-align: super; }
+.see-all .sl-btn { width: auto; height: auto; background: none; color: var(--on-red); font-size: var(--t2); transition: transform .2s var(--ease); }   /* просто белая стрелка, без плашки */
+@media (hover: hover) and (pointer: fine) { .see-all:hover .sl-btn { transform: translateX(4px); } }   /* при наведении стрелка чуть сдвигается вправо */
+.strip {
+  /* зазоры ленты: между плашками и от крупных карточек, кратно 4 */
+  display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - var(--sgap) * 2) / 2.5); gap: var(--sgap);   /* видно 2,5 плашки, остальные листаются; высота по самой высокой */
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+  scrollbar-width: none;   /* без ползунка */
+}
+.strip::-webkit-scrollbar { display: none; }
+/* прямоугольная плашка без картинки: логотип, тег и название, «+» справа */
+.sq { scroll-snap-align: start; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; align-items: start; gap: 8px 12px; min-height: 235px; background: var(--panel); border-radius: var(--r); padding: calc(var(--gap) * 2); cursor: pointer; min-width: 0; position: relative; }   /* на 40% выше прежних 168px; ниже описания роль */
+.sq--soon { cursor: default; }
+.sq-txt { display: grid; gap: 4px; min-width: 0; padding-right: 24px; }   /* место под «+» */
+/* описание обрывается на второй строке */
+.sq-desc { grid-column: 2 / -1; max-width: 70%;   /* по направляющей названия, контейнер на 30% уже */ align-self: start; font-size: 16px; line-height: 1.4; color: var(--ink-70); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.sq h3 { font-size: var(--t2); font-weight: 500; letter-spacing: -.02em; line-height: 1.2; }   /* мельче, чем у кейсов выше */
+.sq--soon h3 { color: var(--ink-50); }
+.sq-role { grid-column: 2 / -1; margin-top: 8px; font-size: var(--t1); --ls: 0; color: var(--ink-70); }
+.sq-role span { display: block; margin-bottom: 4px; color: var(--ink-50); }
+.sq-open { position: absolute; top: var(--gap); right: var(--gap);   /* «+» в правом верхнем углу, отступ 10px как был */ width: 24px; height: 24px; padding: 0; justify-content: center; font-size: 17px; font-weight: 400; background: var(--bg); color: var(--black); }
+@media (hover: hover) and (pointer: fine) { .sq:hover .sq-open { background: var(--red); color: var(--on-red); } }
+
+/* ---------- Опыт: слева прилипший кадр и указатель, справа места работы ---------- */
+/* сетка как у карточки кейса, без зазора, и поле 28px: текст опыта на одной направляющей с текстом кейсов */
+.xp { display: grid; grid-template-columns: var(--case-cols); padding: 84px 28px; background: var(--panel); }   /* белая подложка, как у «Обо мне» и отзывов; сверху и снизу поля втрое больше боковых */
+.xp-side { position: sticky; top: var(--gap); align-self: start; display: flex; flex-direction: column; gap: 24px; }   /* top по центру экрана задаёт скрипт */
+/* кадры лежат стопкой; каждый открывается снизу вверх (--clip 100% → 0) и приближается (--scale 1.2 → 1) */
+.xp-frame { display: grid; align-self: flex-start; width: min(100%, 334px);   /* высоту задаёт скрипт: по последней строке опыта */ background: var(--panel); overflow: hidden; }
+.xp-img { grid-area: 1 / 1; overflow: hidden; clip-path: inset(var(--clip, 100%) 0 0 0); }
+.xp-img-in { position: relative; height: 100%; display: flex; align-items: flex-end; padding: 16px; background: var(--tone); color: #fff; font-size: var(--t1); --ls: 0; transform: scale(var(--scale, 1.2)); }
+.xp-img-in img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.xp-img-in.xp-cover { background: var(--ink-50); justify-content: center; align-items: center; font-size: var(--t3); font-weight: 400; letter-spacing: -.01em; color: #fff; }   /* под NDA: серая плашка с надписью по центру */
+/* указатель — таймлайн: вертикальная линия с точкой у каждой даты; красная линия дорастает до текущего места работы,
+   его точка заливается красным, дата темнеет */
+.xp-idx { --dot: 9px; --x: 4px; position: relative; display: grid; gap: 4px; max-width: 260px; }
+.xp-idx::before { content: ""; position: absolute; top: 0; bottom: 0; left: var(--x); width: 1px; background: var(--line-2); }   /* серая линия */
+.xp-idx-bg { position: absolute; top: 0; bottom: 0; left: var(--x); width: 1px; background: var(--red); clip-path: inset(0 0 100% 0); transition: clip-path .4s cubic-bezier(.445, .05, .55, .95); }   /* красная — до текущей точки */
+.xp-idx button { position: relative; width: 100%; padding: 8px 8px 8px 28px; text-align: left; font-size: var(--t1); --ls: 0; color: var(--ink-50); transition: color .4s; }
+.xp-idx button::before { content: ""; position: absolute; top: 50%; left: calc(var(--x) + .5px - var(--dot) / 2); width: var(--dot); height: var(--dot); border-radius: 50%; box-sizing: border-box; border: 1px solid var(--line-2); background: var(--panel); translate: 0 -50%; transition: background-color .4s, border-color .4s; }
+.xp-idx button::after { content: ""; position: absolute; top: 50%; left: calc(var(--x) + var(--dot) / 2 + 4px); width: 10px; height: 1px; background: var(--line-2); }   /* короткий отвод от точки к дате */
+@media (hover: hover) and (pointer: fine) { .xp-idx button:hover { color: var(--ink); } }
+.xp-idx button.is-on { color: var(--ink); }
+.xp-idx button.is-on::before { background: var(--red); border-color: var(--red); }
+/* строка: линия сверху, шапка, ниже текст; правая колонка оставлена пустой под будущую кнопку */
+.xp-list { padding: 0 28px; }   /* нижнее поле считает скрипт: финальная точка по низу кадра */
+.xp-item { --o: 1; position: relative; border-top: 1px solid color-mix(in srgb, var(--black) calc(var(--o) * 100%), transparent); padding: 24px 0 calc(32px + var(--more, 0px)); }   /* --more — прокрутка под добавочные фото */
+.xp-item:last-child { padding-bottom: 0; }
+.xp-item:first-child { border-top-color: transparent; }   /* у верхнего края подложки линия не нужна */
+.xp-item:first-child::before { display: none; }   /* раздел кончается по низу текста — там же низ кадра */
+/* продолжение линии влево через кадр: видно, пока линия идёт по кадру, и её край совпадает с краем нового фото —
+   линия как будто тянет фото за собой. Белая с difference: тёмная на сером фоне, светлая на фото */
+.xp-item::before { content: ""; position: absolute; top: -1px; right: 100%; width: var(--reach, 0); height: 1px; background: #fff; mix-blend-mode: difference; opacity: var(--cross, 0); transition: opacity .2s; pointer-events: none; }
+.xp-head, .xp-body { opacity: var(--o); }
+.xp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 64px; }
+.xp-head h3 { font-size: var(--t3); font-weight: 400; letter-spacing: -.02em; line-height: 1.1; }
+.xp-head h3 span { display: block; margin-top: 12px; font-size: 17px; font-weight: 500; letter-spacing: -.02em; }
+.xp-when { flex: none; padding-top: 8px; font-size: var(--t1); --ls: 0; color: var(--ink-50); font-variant-numeric: tabular-nums; }
+.xp-when b { font-weight: 500; color: var(--red-text); }
+.xp-side ~ .xp-list .xp-when { display: none; }
+/* картинки места работы над датой — только на телефоне, где нет прилипшего кадра; несколько фото листаются вбок */
+.xp-m { display: none; }   /* на широком экране даты стоят в указателе под кадром */
+.xp-idx button { font-variant-numeric: tabular-nums; }
+.xp-body { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 24px; font-size: 16px; color: var(--ink-70); }
+.xp-intro, .xp-body ul { max-width: 700px; }   /* строки текста не шире 700px на любом экране */
+.xp-intro { margin-bottom: 16px; }
+.xp-body ul { display: grid; gap: 12px; }
+.xp-body ul b { color: var(--ink); font-weight: 500; }   /* выделение в пунктах опыта: цветом и на шаг жирнее */
+.xp-body .link { margin-left: 4px; white-space: nowrap; }
+
+/* ---------- Отзывы ---------- */
+/* по референсу: строки с линиями на белой подложке, колонки как в «Обо мне».
+   Одно фото прилипает к середине экрана в средней колонке и меняется на автора активной строки.
+   Активная строка (по прокрутке или под мышью) разворачивается: над заголовком — чей отзыв, справа — отзыв целиком */
+.rv { --ph: 120px; position: relative; --cols: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 1fr) minmax(0, 5fr) 72px; display: grid; grid-template-columns: var(--cols); padding: 0 28px; background: var(--panel); }
+@media (min-width: 1181px) { .rv { --cols: 340px minmax(0, 3fr) minmax(0, 1fr) minmax(0, 5fr) 72px; } }
+.rv-row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: start; padding: 44px 0; border-top: 1px solid var(--line); }
+.rv-row:first-of-type { border-top-color: transparent; }
+.rv-row { transition: min-height .5s var(--ease); min-height: 0; }
+.rv-row.is-on { min-height: calc(var(--ph) + 56px); }   /* развёрнутая строка не ниже кадра с полями 28px */   /* у верхнего края подложки линия не нужна */
+.rv-head { grid-column: 1; min-width: 0; padding-right: 28px; }
+/* раскрывающиеся части: высота 0 → по содержимому */
+.rv-fold { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .8s cubic-bezier(.445, .05, .55, .95), opacity .8s cubic-bezier(.445, .05, .55, .95); }   /* та же кривая, что у полосы на первом экране, но медленнее */
+/* слова отзыва поднимаются по одному, как текст на первом экране */
+.rv-w { display: inline-block; opacity: 0; transform: translateY(50%); transition: opacity .6s cubic-bezier(.445, .05, .55, .95), transform .6s cubic-bezier(.445, .05, .55, .95); transition-delay: 0s; }
+.rv-row.is-on .rv-w { opacity: 1; transform: none; transition-delay: var(--wd); }
+.rv-fold > * { min-height: 0; overflow: hidden; }
+.rv-row.is-on .rv-fold { grid-template-rows: 1fr; opacity: 1; }
+.rv-side { grid-column: 2; min-width: 0; }   /* под общим кадром: место под фото, под ним — чей отзыв */
+.rv-sp { display: block; width: min(100%, var(--ph)); aspect-ratio: 1; margin-bottom: 12px; }
+.rv-who { display: block; max-width: var(--ph); font-size: var(--t1); --ls: 0; line-height: 1.3; color: var(--ink-50); }
+.rv-who b { font-weight: 500; color: var(--ink); }
+/* веб: имя строкой, под ним должность — не шире 20 знаков, длинная ровно в две строки */
+@media (min-width: 961px) {
+  .rv-who { max-width: none; }
+  .rv-who b, .rv-role { display: block; }
+  .rv-c { display: none; }
+  .rv-role { max-width: 20ch; margin-top: 2px; text-wrap: balance; }
+}
+.rv-q { font-family: var(--font-head); text-transform: uppercase; font-size: clamp(22px, 1.9vw, 28px); font-weight: 400; line-height: 1.15; letter-spacing: -.02em; color: var(--ink-50); text-wrap: balance; transition: color .6s cubic-bezier(.445, .05, .55, .95);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }   /* заголовок — не больше трёх строк; у неактивных строк приглушён */
+.rv-row.is-on .rv-q { color: var(--ink); }
+/* кавычки крупнее текста, акцентным шрифтом: открывающая перед заголовком, закрывающая — в конце отзыва */
+.rv-qm { display: inline-block; margin-right: .06em; font-family: var(--font-head); color: var(--red-text); font-size: 3.6em; line-height: 0; vertical-align: -.42em; }
+.rv-qm--end { margin: 0 0 0 .08em; font-size: 2.4em; vertical-align: -.5em; }
+.rv-row.is-on .rv-q--empty { color: var(--ink-50); }
+.rv-body { grid-column: 4 / -1; min-width: 0; }
+.rv-text { max-width: 700px; font-size: 17px; line-height: 1.45; color: var(--ink-70); text-wrap: pretty; }   /* отзыв целиком, наборный 14px */
+.rv-text p + p { margin-top: 10px; }
+.rv-link { display: inline-block; margin-top: 16px; }
+.rv-more { display: none; }   /* «Show full review» — только на телефоне у длинных отзывов */
+/* общий кадр: прилипает к середине экрана, фото открывается снизу вверх, как в «Опыте» */
+.rv-frame { position: absolute; top: 0; left: 0; z-index: 1; grid-column: 2; grid-row: 1 / span var(--n); display: grid; width: min(100%, var(--ph)); aspect-ratio: 1; overflow: hidden; background: var(--bg); pointer-events: none; transform: translateY(var(--y, 28px)); transition: transform .8s cubic-bezier(.445, .05, .55, .95); }   /* кадр всегда по центру своей (активной) строки; --y считает скрипт */
+.rv-img { grid-area: 1 / 1; display: grid; place-items: center; overflow: hidden; clip-path: inset(100% 0 0 0); transition: clip-path .8s cubic-bezier(.445, .05, .55, .95); }
+.rv-img.is-on { clip-path: inset(0); z-index: 1; }
+.rv-img img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); transform: scale(1.15); transition: transform 1s var(--ease); }
+.rv-img.is-on img { transform: none; }
+.rv-img--logo { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.rv-img--logo img { object-fit: contain; filter: none; }
+.rv-img > span { font-size: var(--t3); color: var(--ink-70); }
+.rv-ph { display: none; }   /* фото в самой строке — только на узких экранах, где нет общего кадра */
+/* до 960px: без прилипшего кадра и без сворачивания — фото слева, справа автор, заголовок и текст */
+@media (max-width: 960px) {
+  .rv { --cols: 120px minmax(0, 1fr); }
+  .rv-frame { display: none; }
+  .rv-q { font-size: 18px; }   /* на планшете и телефоне заголовки прежние */
+  .rv-row { gap: 0 24px; }
+  .rv-fold { grid-template-rows: 1fr; opacity: 1; transition: none; }
+  .rv-w { opacity: 1; transform: none; transition: none; }
+  .rv-q { color: var(--ink); }
+  .rv-ph { grid-column: 1; grid-row: 1 / span 3; display: grid; place-items: center; width: 100%; aspect-ratio: 1; overflow: hidden; background: var(--bg); color: var(--ink-70); font-size: var(--t3); }
+  .rv-ph img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
+  .rv-ph--logo { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+  .rv-ph--logo img { object-fit: contain; filter: none; }
+  .rv-head, .rv-body { grid-column: 2; padding: 0; }
+  .rv-side { grid-column: 2; grid-row: 1; }
+  .rv-head { grid-row: 2; }
+  .rv-sp { display: none; }
+  .rv-who { max-width: none; padding-bottom: 8px; }
+  .rv-body { margin-top: 16px; }
+}
+@media (max-width: 680px) {
+  .rv { --cols: 56px minmax(0, 1fr); padding: 0 20px; }
+  .rv-row { gap: 0 14px; padding: 32px 0; }
+  .rv-ph { grid-row: 1 / span 2; font-size: 16px; }
+  .rv-q { font-size: 18px; }
+}
+@media (max-width: 960px) {
+  .rv { --cols: 80px minmax(0, 1fr); }   /* фото меньше: рядом с ним имя и должность */
+  /* планшет и телефон: фото, справа имя и под ним должность — по центру фото; ниже заголовок от левого края фото, под ним текст */
+  .rv-ph { grid-row: 1; }
+  .rv-side { grid-column: 2; grid-row: 1; align-self: center; }
+  .rv-who { padding-bottom: 0; }
+  .rv-who b { display: block; }
+  .rv-c { display: none; }
+  .rv-role { display: block; margin-top: 2px; }
+  .rv-head { grid-column: 1 / -1; grid-row: 2; margin-top: 20px; }
+  .rv-body { grid-column: 1 / -1; grid-row: 3; }
+  /* длинный отзыв свёрнут до 8 строк, низ гаснет; кнопка разворачивает */
+  .rv-long .rv-text { max-height: calc(1.45em * 8); overflow: hidden; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+  .rv-long.rv-open .rv-text { max-height: none; -webkit-mask-image: none; mask-image: none; }
+  .rv-long .rv-more { display: inline-block; margin-top: 12px; }
+}
+@media (max-width: 680px) { .rv { --cols: 56px minmax(0, 1fr); } }
+/* планшет: заголовок отзыва того же размера, что в карточках кейсов; дальше от фото с автором, ближе к тексту */
+@media (min-width: 681px) and (max-width: 960px) {
+  .rv-q { font-size: 22px; line-height: 1.08; }
+  .rv-head { margin-top: 32px; }
+  .rv-body { margin-top: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv-fold, .rv-img, .rv-img img, .rv-frame { transition: none; }
+  .rv-w { transform: none; }
+}
+.sl-nav { display: flex; gap: 8px; margin-top: var(--gap); }
+.sl-btn { width: 32px; height: 32px; display: grid; place-items: center; background: var(--panel); color: var(--black); font-size: 17px; transition: background-color .2s, color .2s, opacity .2s; }
+.sl-btn:disabled { opacity: .35; cursor: default; }
+@media (hover: hover) and (pointer: fine) { .sl-btn:not(:disabled):hover { background: var(--red); color: var(--on-red); } }
+
+/* ---------- About ---------- */
+/* первый экран: белая подложка, пункты делят всю высоту поровну */
+.ab { --ab-pad: 28px; flex: 1; display: flex; flex-direction: column; background: var(--panel); padding: 0 var(--ab-pad); }
+/* оба списка в одной ячейке грида: размеры строк у них совпадают; полоса — до краёв подложки */
+.ab-lists { position: relative; flex: 1; display: grid; margin: 0 calc(var(--ab-pad) * -1); }
+.ab-list { grid-area: 1 / 1; display: grid; grid-auto-rows: minmax(88px, 1fr); }
+.ab-list--hot {
+  background: var(--red); color: var(--on-red); pointer-events: none;
+  clip-path: inset(0 0 100% 0);   /* до первого наведения полоса схлопнута у верхнего края */
+  transition: clip-path .6s cubic-bezier(.445, .05, .55, .95);
+}
+/* строка: название | кадр 3:2 | описание | номер справа */
+.ab-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 1fr) minmax(0, 5fr) 72px; align-items: center; padding: 0 var(--ab-pad); border-top: 1px solid var(--line); }   /* всё по центру строки по вертикали */
+.ab-row:first-child { border-top-color: transparent; }   /* у верхнего края подложки линия не нужна */
+.ab-row h3 { grid-column: 1; font-size: var(--t3); font-weight: 400; letter-spacing: -.02em; line-height: 1.1; }
+/* веб: названия в одну строку — первая колонка по самому длинному («AI in the process» ≈ 326px при 34px), остальные делят остаток как раньше */
+@media (min-width: 1181px) {
+  .ab-row { grid-template-columns: 340px minmax(0, 3fr) minmax(0, 1fr) minmax(0, 5fr) 72px; }
+  .ab-row h3 { white-space: nowrap; }
+}
+.ab-row p { grid-column: 4; padding: 16px 0; font-size: 16px; color: var(--ink-70); max-width: 48ch; }
+.ab-n { grid-column: 5; justify-self: end; font-size: var(--t3); font-weight: 300; line-height: 1.1; color: var(--ink-50); font-variant-numeric: tabular-nums; }
+/* кадр по высоте строки; в обычном списке скрыт, виден только на красной полосе. TODO: фото добавит Палина */
+.ab-ph { grid-column: 2; align-self: stretch; position: relative; visibility: hidden; }
+.ab-frame { position: absolute; top: 16px; bottom: 16px; left: 0; max-width: 100%; aspect-ratio: 3 / 2; overflow: hidden; background: var(--card); }
+.ab-frame img { width: 100%; height: 100%; object-fit: cover; }
+.ab-list--hot .ab-ph { visibility: visible; }
+.ab-list--hot .ab-row { border-top-color: rgba(255, 255, 255, .25); }
+.ab-list--hot p { color: var(--on-red); }
+.ab-list--hot p { opacity: .85; }
+.ab-list--hot .ab-n { color: rgba(255, 255, 255, .7); }
+/* описание видно только на красной полосе при наведении; на тач-экранах — всегда */
+@media (hover: hover) and (pointer: fine) { .ab-list:not(.ab-list--hot) p { visibility: hidden; } }
+/* вход: строки по очереди */
+.js .ab-row { animation: rise .8s var(--ease) both; animation-delay: calc(var(--i, 0) * 60ms + 80ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+
+.foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 16px; font-size: var(--t1); --ls: 0; color: var(--ink-50); }
+.foot nav { display: flex; gap: 20px; }
+@media (hover: hover) and (pointer: fine) { .foot a:hover { color: var(--ink); } }
+
+/* ---------- Страница кейса: слева прилипшая информация, справа прокрутка ---------- */
+.side--case { gap: 24px; }
+.cs-back { font-size: var(--t1); --ls: 0; color: var(--ink-70); transition: color .2s; }
+@media (hover: hover) and (pointer: fine) { .cs-back:hover { color: var(--red-text); } }
+.side--case .side-top { margin-bottom: 0; }
+/* все работы небольшими плашками: лого, компания, тип проекта */
+.cs-list { display: grid; gap: 4px; }
+.cs-plate { display: flex; align-items: center; gap: 8px; padding: 8px; background: var(--bg); transition: background-color .2s, box-shadow .2s; }
+.cs-plate .logo { width: 32px; height: 32px; }
+@media (hover: hover) and (pointer: fine) { .cs-plate:hover { background: var(--line); } }
+.cs-plate.is-on { background: var(--red); }   /* открытый кейс — красная плашка, текст белый */
+.cs-plate.is-on .card-who b, .cs-plate.is-on .card-who .k { color: var(--on-red); }
+.cs-plate.is-on .dot { --dot: var(--on-red); }
+.side--case .side-cta { margin-top: auto; }
+.cs-top-logo, .cs-list--m { display: none; }   /* лого в шапке и плашки внизу кейса — только на телефоне */
+/* справа сверху: название проекта, описание, теги, мета */
+.cs-head { container-type: inline-size; display: grid; gap: 16px; justify-items: start; padding: 84px 48px 48px;   /* от шапки до названия 84px; поля по бокам и снизу 48px, как в блоках */ margin-bottom: var(--gap); background: var(--panel); }
+.cs-title { max-width: 700px; font-size: clamp(16px, calc(5cqi - 4px), 40px); font-weight: 400; letter-spacing: -.02em; line-height: 1.05; text-wrap: balance; }   /* размер от ширины шапки: одинаковый во всех кейсах, самое длинное название — не больше трёх строк */
+.cs-title--set { white-space: nowrap; }   /* название с ручными переносами (titleCase): строки не дробятся; при 40px самая длинная ≈ 680px — в пределах 700 */
+.cs-head .tags { margin-bottom: 8px; }   /* теги над названием: до названия 24px */
+.cs-sum { font-size: var(--t2); line-height: 1.4; letter-spacing: 0; color: var(--ink-70); max-width: 700px; text-wrap: pretty; }   /* подзаголовок на шаг крупнее: 18px */
+/* клиент, роль, команда и ссылка — шапка внутри блока с заголовком, под ней сепаратор; прилипает при прокрутке */
+.cs-bar { position: sticky; top: 0; z-index: 5; margin-top: calc(var(--gap) * -1); padding-top: var(--gap); background: var(--bg); transition: background-color .25s ease, -webkit-backdrop-filter .25s ease, backdrop-filter .25s ease; }
+/* при прокрутке шапка лёгкая: полупрозрачная, под ней чуть размытый контент */
+.cs-bar.is-stuck { background: rgb(240 240 240 / .55); -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4); }
+.cs-bar.is-stuck .cs-meta { background: rgb(255 255 255 / .5); border-bottom-color: rgb(0 0 0 / .06); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .cs-bar.is-stuck { background: rgb(240 240 240 / .92); } .cs-bar.is-stuck .cs-meta { background: rgb(255 255 255 / .9); } }
+.cs-meta { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 16px 24px;   /* все пункты в одну строку равными колонками: подпись сверху, значение под ней */ padding: 16px 48px; border-bottom: 1px solid var(--line); background: var(--panel); font-size: 16px; transition: background-color .25s ease, border-color .25s ease; }
+.cs-meta dd { white-space: normal; }   /* длинное значение переносится внутри своей колонки */
+.cs-meta dt { color: var(--ink-50); }   /* подпись вплотную к значению, без отступа */
+/* справа: фото, белая подложка с блоками, карточка следующего кейса */
+/* две вертикальные картинки рядом. TODO: Палина пришлёт картинки кейсов (p.imgs) */
+.cs-media { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-bottom: var(--gap); padding: 8px; background: var(--panel); }   /* фото кейса — на белой подложке, поля 8px */
+.cs-shot { position: relative; aspect-ratio: 8 / 7;   /* было 4:5, на 30% ниже */ overflow: hidden; background: var(--card); }
+.cs-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.cs-shot video { width: 100%; height: 100%; object-fit: cover; outline: 1px solid var(--img-outline); outline-offset: -1px; }   /* видео в ряду — по размеру ячейки, обрезаются поля по бокам */
+.cs-shot .ph { font-size: 16px; }
+/* горизонтальное фото на всю ширину после Decisions */
+.cs-wide { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--card); }
+.cs-wide:has(img, video) { aspect-ratio: auto; padding: 8px; background: var(--panel); }   /* с фото — кадр в пропорциях самого фото, без обрезки, на белой подложке; 16:9 только у заглушки */
+.cs-wide img, .cs-wide video { display: block; width: 100%; height: auto; }
+.cs-wide video { outline: 1px solid var(--img-outline); outline-offset: -1px; }
+.cs-wide .ph { font-size: 16px; }
+/* разделы кейса — одна белая подложка, разделы отделены тонкой линией (как у Symbol Studio); фото на всю ширину её разрывает */
+.cs-body { display: grid; margin-bottom: var(--gap); }
+/* предыдущий и следующий кейс: только стрелки с подписью, как стрелки лент на главной */
+.cs-pn { display: flex; justify-content: space-between; gap: var(--gap); margin-bottom: 104px; }
+.cs-pn-link { display: inline-flex; align-items: center; gap: 12px; }
+.cs-next { flex-direction: row-reverse; }
+.cs-pn-k { font-size: 16px; color: var(--ink-70); transition: color .2s; }
+@media (hover: hover) and (pointer: fine) { .cs-pn-link:hover .sl-btn { background: var(--red); color: var(--on-red); } }
+@media (hover: hover) and (pointer: fine) { .cs-pn-link:hover .cs-pn-k { color: var(--red-text); } }
+/* раздел: слева маленькая подпись с квадратом, справа текстовая колонка не шире 640px; большие поля сверху и снизу */
+.m-block { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 16px; padding: 96px 48px; background: var(--panel); }
+.m-block + .m-block { border-top: 1px solid var(--line); }
+.m-block > h2 { display: flex; align-items: center; gap: 4px; align-self: start; font-size: 16px; font-weight: 500; color: var(--ink); }
+/* маркер блока — квадрат, как в меню колонки */
+.mk { flex: none; position: relative; top: -1px; width: 8px; height: 8px; background: var(--black); }   /* на 1px выше: визуально по центру строчных */
+.mk--red { background: var(--red); }
+/* текст разделов — стиль подзаголовка кейса (18px, 70%), подзаголовки пунктов — 18px, 500, чёрные */
+.m-block p, .m-block li { max-width: 640px; font-size: var(--t2); line-height: 1.4; letter-spacing: 0; color: var(--ink-70); text-wrap: pretty; }
+.m-block li b { display: block; color: var(--ink); font-weight: 500; letter-spacing: -.01em; line-height: 1.3; margin-bottom: 8px; }
+.m-decisions, .m-list { display: grid; gap: 40px; }
+/* итог: красный текст сверху, под ним цифры карточками на серой подложке проекта */
+.m-result p { font-weight: 500; color: var(--red-text); }
+.m-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--gap); margin-top: 40px; }
+.m-stats li { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: 200px; max-width: none; padding: 28px; background: var(--bg); font-size: 16px; line-height: 1.4; letter-spacing: 0; color: var(--ink-70); }
+.m-stats li b { font-size: var(--t4); font-weight: 400; letter-spacing: -.02em; line-height: 1; white-space: nowrap;   /* цифры крупно, размером названия кейса */ color: var(--red-text); margin: 0; }
+/* фото на всю ширину между разделами */
+.cs-body > .cs-wide, .cs-body > .cs-media { margin: var(--gap) 0; }
+
+/* ---------- Появление ---------- */
+.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.js .reveal.is-in { opacity: 1; transform: none; }
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 1180px) {
+  .strip { grid-auto-columns: calc((100% - var(--sgap)) / 2); }
+  .card-in { grid-template-columns: 1fr 1fr; }
+  .m-decisions { grid-template-columns: 1fr; }
+}
+/* невысокий экран: колонка должна поместиться целиком с полями 24px — промежутки плотнее */
+@media (min-width: 961px) and (max-height: 860px) {
+  .side { gap: 24px; }
+}
+@media (min-width: 961px) and (max-height: 720px) {
+  .toc { --row: 30px; }
+  .toc a { font-size: 22px; }
+  .toc-arrow { font-size: 18px; }
+}
+@media (max-width: 960px) {
+  .layout { grid-template-columns: 1fr; }
+  /* на телефоне колонка — шапка, которая уезжает вместе со страницей */
+  .side { position: relative; top: 0; height: auto; gap: 28px; overflow: hidden; }
+  .toc { display: none; }
+  .side-cta { margin-top: 0; }
+  .cs-list { grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; scrollbar-width: none; }
+  #about { min-height: 0; }   /* колонка стала шапкой, About уже не первый экран */
+  .ab-list { grid-auto-rows: auto; }
+}
+/* планшет: стопка карточек тоже работает, карточки прилипают под закреплённой полосой ссылок (48px) */
+@media (min-width: 681px) and (max-width: 960px) {
+  #cases > .card:not(:has(+ .see-all)) { top: calc(var(--gap) + 48px); }   /* последняя не прилипает */
+}
+/* телефон: стопка тоже работает. Карточка прилипает под полосой ссылок, а если она выше экрана —
+   когда покажется целиком (отступ сверху задаёт скрипт в --stk); следующая наезжает на неё */
+@media (max-width: 680px) {
+  .card { top: var(--stk, calc(var(--gap) + 48px)); }
+  .card:has(+ .see-all) { top: auto; }
+}
+@media (max-width: 960px) {
+  /* планшет и телефон: шапка закреплена сверху, как на телефоне */
+  /* ссылки Email / Telegram / CV — закреплённой полосой сверху экрана */
+  .side-cta { position: fixed; top: 0; left: 0; right: 0; z-index: 50; padding: 12px var(--gutter); background: var(--panel); border-bottom: 1px solid var(--line); }
+  .side:not(.side--case) .side-cta .btn-t { color: var(--ink); border-color: var(--line-2); }   /* полоса сверху белая — ссылки в ней тёмные */
+  @media (hover: hover) and (pointer: fine) { .side:not(.side--case) .side-cta .btn-t:hover { color: var(--red-text); border-color: currentColor; } }
+  .layout { padding-top: calc(var(--gap) + 48px); }
+  /* кейс: шапка «← All work» + лого закреплена сверху; плашки работ уходят в конец кейса, ссылок нет */
+  .side--case { position: fixed; top: 0; left: 0; right: 0; z-index: 50; flex-direction: row; align-items: center; height: 56px; padding: 0 var(--gutter); border-radius: 0; border-bottom: 1px solid var(--line); }
+  .side--case .side-top { flex: 1; align-items: center; justify-content: space-between; }
+  .side--case .cs-list, .side--case .side-cta { display: none; }
+  .cs-top-logo { display: block; }
+  .cs-top-logo .logo { width: 32px; height: 32px; }
+  /* свитч темы — в правом конце закреплённой шапки, по её центру; в кейсе — левее лого */
+  .theme-sw { top: 12px; right: var(--gutter); }   /* в шапке справа */
+  .theme-sw--case { top: 12px; right: calc(var(--gutter) + 32px + 16px); }   /* шапка кейса 56px, на одной линии с лого */
+  /* все кейсы — таб-баром сразу под шапкой: прилипает и листается вбок; в плашке лого и название */
+  .cs-list--m { display: grid; grid-auto-flow: column; grid-auto-columns: max-content; gap: 4px; overflow-x: auto; scrollbar-width: none; position: sticky; top: 56px; z-index: 40; margin: calc(var(--gap) * -1) calc(var(--gap) * -1) var(--gap); padding: calc(var(--gap) / 2) var(--gap); background: var(--bg); }   /* сверху и снизу вдвое меньше, чем по бокам: 6/12px на планшете, 4/8px на телефоне */
+  .cs-list--m::-webkit-scrollbar { display: none; }
+  .cs-list--m .cs-plate { padding: 8px 16px 8px 12px; }   /* сверху и снизу 8px, по бокам больше: слева 12px (у лого), справа 16px */
+  .cs-list--m .cs-plate .logo { width: 28px; height: 28px; }
+  .cs-list--m .card-who .k { display: none; }
+  /* «Tab pill»: под открытым кейсом едет красная плашка, плашки табов прозрачные */
+  /* таб-бар: белая карточка, под открытым кейсом едет акцентная (красная) выпуклая плашка с мягкой тенью и бликом сверху. Углы прямые — как во всём проекте (--r: 0) */
+  /* таб-бар — отдельная белая карточка, как остальные блоки кейса: с полями от краёв экрана, прилипает под шапкой с зазором */
+  .cs-list--m { margin: 0 0 var(--gap); top: calc(56px + 4px); padding: 8px; background: var(--panel); box-shadow: 0 2px 12px rgb(0 0 0 / .06); }
+  /* при прокрутке шапка кейса и таб-бар становятся стеклом: полупрозрачный фон + размытие того, что проезжает под ними */
+  .side--case, .cs-list--m { transition: background-color .25s ease, -webkit-backdrop-filter .25s ease, backdrop-filter .25s ease; }
+  .is-scrolled .side--case, .is-scrolled .cs-list--m { background: rgb(255 255 255 / .6); -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5); }
+  .is-scrolled .side--case { border-bottom-color: rgb(0 0 0 / .06); }
+  :root[data-theme="dark"].is-scrolled .side--case, :root[data-theme="dark"].is-scrolled .cs-list--m { background: rgb(17 17 17 / .55); }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .is-scrolled .side--case, .is-scrolled .cs-list--m { background: rgb(255 255 255 / .94); }
+    :root[data-theme="dark"].is-scrolled .side--case, :root[data-theme="dark"].is-scrolled .cs-list--m { background: rgb(17 17 17 / .94); }
+  }
+  .cs-pill { position: absolute; left: 0; top: 0; z-index: 0; width: 0; border-radius: var(--r-in); background: var(--red); box-shadow: 0 1px 2px rgb(0 0 0 / .12), 0 3px 8px color-mix(in srgb, var(--red) 25%, transparent), inset 0 1px 0 rgb(255 255 255 / .18); pointer-events: none; will-change: transform, width; }
+  .cs-list--m .cs-plate .card-who b { color: var(--ink-50); }   /* неактивные вкладки — серым */
+  .cs-list--m .cs-plate.is-on .card-who b { color: var(--on-red); }   /* открытая — белым на акцентной плашке */
+  :root[data-theme="dark"] .cs-pill { box-shadow: 0 1px 2px rgb(0 0 0 / .5), 0 4px 12px rgb(0 0 0 / .35), inset 0 1px 0 rgb(255 255 255 / .08); }   /* в тёмной теме блик слабее, тень глубже */
+  .js .cs-list--m .cs-plate { position: relative; z-index: 1; background: none; }
+  @media (hover: hover) and (pointer: fine) { .js .cs-list--m .cs-plate:not(.is-on):hover { background: none; } .cs-list--m .cs-plate:not(.is-on):hover .card-who b { color: var(--ink); } }   /* наведение — только цвет текста */
+  .cs-list--m .cs-plate .card-who b { transition: color .25s; }
+  .cs-bar { position: static; margin-top: 0; padding-top: 0; }   /* шапка кейса не прилипает: сверху уже закреплена своя */
+  /* клиент, роль и прочее — под подзаголовком, в той же белой подложке, через линию */
+  #cs-main { display: flex; flex-direction: column; }
+  #cs-main > * { order: 2; }
+  #cs-main > .cs-list--m, #cs-main > .cs-head { order: 0; }
+  #cs-main > .cs-bar { order: 1; margin-bottom: var(--gap); }
+  .cs-head { margin-bottom: 0; }
+  .cs-meta { border-bottom: 0; border-top: 1px solid var(--line); }
+  .cs-meta { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }   /* планшет: три колонки, вторая строка по тем же линиям */
+  .cs-bar.is-stuck { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }   /* стекло — только у прилипающей шапки на вебе */
+  .cs-bar.is-stuck .cs-meta { background: var(--panel); }
+}
+/* только планшет */
+@media (min-width: 681px) and (max-width: 960px) {
+  .ab-row h3 { font-size: 26px; }   /* заголовки в «Обо мне» мельче */
+  .lt-hi, .lt-hi + .lt-text { font-size: 24px; }   /* «Hello, I’m …» — крупнее заголовков в «Обо мне», начертание прежнее (500) */
+}
+/* опыт до 1180px: без прилипшего кадра (на узкой колонке он вытягивается и режет фото) — фото над текстом, как на телефоне */
+@media (max-width: 1180px) {
+  .xp { grid-template-columns: 1fr; }
+  .xp-side { display: none; }
+  .xp-side ~ .xp-list .xp-when { display: block; }   /* указателя нет — дата снова у названия */
+  .xp-list { padding: 0; }
+  .xp-item { border-top-color: var(--black); }
+  .xp-item::before { display: none; }
+  .xp-head, .xp-body { opacity: 1; }
+  .xp-head { flex-direction: column; gap: 8px; margin-bottom: 24px; }
+  .xp-when { order: -1; padding-top: 0; }
+  .xp-body { grid-template-columns: 1fr; }
+  .xp-slot { display: none; }
+  .xp-when { margin-bottom: 4px; }   /* дата прямо над названием, с небольшим отступом */
+  .xp-m { order: -2; align-self: stretch; width: 100%; display: flex; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-bottom: 16px; }
+  .xp-m::-webkit-scrollbar { display: none; }
+  .xp-m-shot { position: relative; flex: none; min-width: 0; width: 100%; aspect-ratio: 334 / 301; overflow: hidden; background: var(--ink-50); scroll-snap-align: start; }
+  .xp-m-shot, .xp-m-shot:not(:only-child) { width: 88%; }   /* одно фото — той же ширины, что и в карусели */
+  .xp-m-shot img { width: 100%; height: 100%; object-fit: cover; }
+  .xp-m-ph { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 28px; letter-spacing: -.01em; }
+}
+@media (min-width: 681px) and (max-width: 1180px) {
+  /* опыт как карточки кейсов: фото слева (листаются вбок, если их несколько), справа название, дата и текст */
+  .xp-item { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 13fr); column-gap: 24px; align-items: start; }   /* фото на 40% больше прежней четверти: 35% ширины, текст — 65% */   /* две равные колонки — фото у всех одной ширины, с датой и без */
+  .xp-head { display: contents; }
+  .xp-m { grid-column: 1; grid-row: 1 / span 2; align-self: start; align-items: flex-start; margin-bottom: 0; }   /* фото в своей пропорции, не тянутся по высоте текста */
+  /* фото прилипает и едет вниз вместе с прокруткой, пока не дойдёт до нижней линии текста своего места работы */
+  .xp-m { position: sticky; top: calc(var(--gap) + 16px); }
+  .xp-m-shot, .xp-m-shot:not(:only-child) { width: 100%; }
+  .xp-head h3 { grid-column: 2; grid-row: 1; margin-bottom: 24px; padding-right: 128px; }   /* место под дату справа */
+  .xp-when { grid-column: 2; grid-row: 1; justify-self: end; order: 0; margin-bottom: 0; padding-top: 6px; }
+  .xp-body { grid-column: 2; grid-row: 2; }
+}
+/* 961–1180px: пять колонок информации о кейсе слишком узкие — три, как на планшете */
+@media (min-width: 961px) and (max-width: 1180px) {
+  .cs-meta { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* уже 1440px — в крупных карточках без тегов */
+@media (max-width: 1439px) {
+  .card .tags { display: none; }
+}
+/* крупные карточки от 681 до 1439px — как на планшете: обложка слева, текст справа, текст плотнее */
+@media (min-width: 681px) and (max-width: 1439px) {
+  /* крупные кейсы: обложка слева, текст справа, как на широком экране; текст плотнее */
+  .card-body { padding: 20px; }
+  .card-body h3 { margin-top: 48px; font-size: 28px; }
+  .card-sum { margin-top: 8px; font-size: 16px; }
+  .card .tags { padding-top: 16px; }
+}
+/* планшет 681–960 (в т.ч. 744): заголовки этого уровня везде одного размера — в карточках, в опыте и в «Обо мне» */
+@media (min-width: 681px) and (max-width: 960px) {
+  .xp-head h3, .ab-row h3 { font-size: 25px; }
+  .card-body h3 { font-size: 22px; }   /* в карточках кейсов — ещё на 3px меньше */
+  .xp-m { top: calc(48px + var(--gap) + 16px); }   /* прилипшее фото опыта — под закреплённой полосой ссылок */
+  .theme-sw { font-size: 14px; padding: 2px 0; }   /* Light / Dark в шапке — мельче, чем на вебе */
+  .cs-title { font-size: clamp(16px, calc(5cqi - 1px), 40px); }   /* название кейса на 3px крупнее, чем по общей формуле (на 744 ≈ 30px) */
+}
+/* планшет и веб: если текст выше обложки — карточка растёт, обложка тянется по её высоте (чуть обрезается по бокам), раскладка не ломается */
+@media (min-width: 681px) {
+  .card-body { contain: none; }
+  .card-media { align-self: stretch; }
+}
+@media (max-width: 680px) {
+  .xp { padding: 60px 20px; }
+  :root { --gutter: 16px; --gap: 8px; --t4: 46px; --t3: 24px; }   /* на телефоне крупные уровни шкалы на шаг вниз */
+  .card-in, .m-decisions { grid-template-columns: 1fr; }
+  .card { --mr: 12px; --mb: 0px; }   /* обложка над текстом — поля сверху и по бокам */
+  .cards-stack .card { --mt: 0px; --mb: 12px; }
+  .ab { --ab-pad: 20px; }
+  #cases { --sgap: 12px; --sgap-y: 28px; }
+  .xp-item { padding-bottom: 20px; }
+  /* сверху цифра слева, под ней заголовок, под ним описание; от цифры до заголовка дальше, чем от заголовка до описания */
+  .ab-row { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .ab-n { grid-column: 1; grid-row: 1; justify-self: start; padding-top: 16px; }
+  .ab-row h3 { grid-column: 1; grid-row: 2; padding-top: 16px; }
+  .ab-ph { display: none; }
+  .ab-row p { grid-column: 1; grid-row: 3; padding: 6px 0 16px; }
+  .strip { grid-auto-columns: 78%; }
+  .card-body { padding: 20px; }
+  .m-block { grid-template-columns: 1fr; gap: 16px; padding: 48px 20px; }
+  .cs-pn { margin-bottom: 56px; }
+  .cs-head { padding: 60px 20px 20px; }
+  /* инфо о кейсе: каждый параметр — свой блок, подпись сверху, значение под ней; между блоками больше воздуха */
+  .cs-meta { display: grid; grid-template-columns: 1fr; gap: 20px; padding: 24px 20px; }
+  .cs-meta > div { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .cs-title, .cs-title--set { font-size: 28px; white-space: normal; }   /* название кейса на телефоне крупнее: 28px, переносится по ширине */
+  .cs-list--m .card-who b { font-size: 14px; }   /* таб-бар кейсов на телефоне — 14px */
+  .cs-meta dd { white-space: normal; }
+  /* теги над названием: одинаковые отступы по вертикали и горизонтали */
+  .cs-head .tags { gap: 8px; }
+  /* картинки — карусель с прокруткой вбок, каждая почти на всю ширину */
+  .cs-media { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-padding: 0 8px; }   /* карусель внутри белой подложки, поля 8px */
+  .cs-media::-webkit-scrollbar { display: none; }
+  .cs-shot { flex: none; width: 88%; scroll-snap-align: start; }
+  /* карточки с цифрами итогов — ниже */
+  .m-stats li { min-height: 0; gap: 24px; padding: 20px; }
+  /* первый экран: сразу под полосой со ссылками — письмо о себе, без пустого отступа сверху */
+  .side:not(.side--case) { min-height: 0; justify-content: flex-start; }
+  .card h3 { font-size: 27px; }   /* заголовки крупных кейсов крупнее, чем шкала телефона */
+  /* маленькие карточки: без «My role», описание в две строки */
+  .sq-role { display: none; }
+  .sq { min-height: 0; }   /* высота по самой длинной карточке в ленте */
+  .sq-desc { max-width: none; -webkit-line-clamp: 2; line-clamp: 2; }
+  /* опыт: от даты до названия компании — самый большой отступ в карточке, название крупнее */
+  .xp-head h3 { font-size: 27px; }
+  .ab-row h3 { font-size: 21px; }   /* заголовки «Обо мне» на телефоне — на 3px мельче */
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}
+@media (max-width: 960px) { .m-block > h2 { font-size: 14px; } }   /* подзаголовки блоков в кейсе (Problem и т.п.): от 960px и меньше, включая телефон — 14px */
+/* телефон: шкала текста — наборный текст 14px, самый маленький заголовок 16px, кнопки и таб-бар 14px */
+@media (max-width: 680px) {
+  /* наборный текст — 14px */
+  .rv-sub, .rv-text, .ab-row p, .xp-intro, .xp-body li, .xp-head h3 span,
+  .card-sum, .card-who b, .rv-name,
+  .cs-sum, .m-block p, .m-block li, .m-stats li, .cs-meta dt, .cs-meta dd { font-size: 14px; }
+  /* заголовки: самый маленький — 16px */
+  .m-block > h2, .xp-body li b, .m-block li b { font-size: 16px; }
+  .lt-text, .lt-hi, .lt-hi + .lt-text, .lt-f input { font-size: 16px; }   /* письмо на первом экране (карточка в красной обводке) — 16px */
+  .m-stats li b { font-size: var(--t4); }   /* крупные цифры в кейсе остаются крупными */
+  .xp-m-shot:only-child { width: 100%; aspect-ratio: auto; }   /* фото в «Опыте» — на всю ширину контента, в своей пропорции */
+  .xp-m-shot:only-child img { display: block; height: auto; }
+  body:has(.cs-bar) .theme-sw { display: none; }   /* на странице кейса выбор темы на телефоне не показываем */
+  /* кнопки и ссылки-кнопки — 14px */
+  .lt-send, .btn-t, .side:not(.side--case) .side-cta .btn-t, .see-all-t, .link, .cs-back, .cs-pn-k, .theme-sw, .skip { font-size: 14px; }
+}
+/* «Обо мне»: описание на красной полосе — по словам, как на unitedcarriers.com/careers */
+.ab-w { display: inline-block; opacity: 0; transform: translateY(50%); transition: opacity .6s cubic-bezier(.445, .05, .55, .95), transform .6s cubic-bezier(.445, .05, .55, .95); transition-delay: 0s; }
+.ab-list--hot .ab-row.is-on .ab-w { opacity: 1; transform: none; transition-delay: var(--wd); }
+@media (prefers-reduced-motion: reduce) { .ab-w { transform: none; } }

@@ -4,6 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
+This CV page lives in `cv/` and is published at palinamarkovich.github.io/cv/ (Vite `base: '/cv/'`). Run npm commands from `cv/`. The portfolio in the repository root is a separate static site; certificates are served from the root `certificates/` folder.
+
+
 Personal portfolio website for Palina Markovich, a UI/UX Designer. This is a static single-page website built with vanilla HTML/CSS and bundled using Vite. The site showcases design work, professional experience, skills, and contact information.
 
 ## Shorthand Commands
