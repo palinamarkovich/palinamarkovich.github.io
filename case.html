@@ -24,7 +24,6 @@
   <script src="content.js?v=93" defer></script>
   <script src="js/utils.js?v=1" defer></script>
   <script src="js/case.js?v=1" defer></script>
-  <!-- параллакс не нужен для первого экрана: подгружается отдельным файлом, когда страница и картинки уже загрузились -->
-  <script>addEventListener('load', () => setTimeout(() => { const s = document.createElement('script'); s.src = 'js/parallax.js?v=5'; document.body.append(s); }, 300));</script>
+  <script src="js/parallax.js?v=6" defer></script>
 </body>
 </html>
