@@ -208,6 +208,30 @@
 
 /* Sections */
 
+.top-nav {
+	display: flex;
+	justify-content: center;
+	margin-block-end: 1.5rem;
+}
+
+.top-nav__link {
+	display: inline-flex;
+	gap: 0.4em;
+	padding-block: 0.5rem;
+	color: var(--color--accent);
+	text-decoration: underline;
+	text-decoration-color: color-mix(in hsl, currentColor 30%, transparent);
+	text-underline-offset: 0.2em;
+	border-radius: 0.25em;
+	transition: color 0.2s ease, text-decoration-color 0.2s ease;
+
+	@media (hover: hover) {
+		&:hover {
+			text-decoration-color: currentColor;
+		}
+	}
+}
+
 .header {
 	container-type: inline-size;
 	container-name: header;
@@ -512,6 +536,10 @@
 		--body--inline-padding: 0;
 		--body--block-padding: 0;
 		--body--max-inline-size: 100%;
+	}
+
+	.top-nav {
+		display: none;
 	}
 
 	/* Force color printing */
