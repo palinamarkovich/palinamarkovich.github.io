@@ -31,7 +31,7 @@ window.PORTFOLIO = {
       period: "September 2024 – Present",
       company: "Freelance",
       role: "UI/UX Designer, alongside other roles",
-      imgs: [["img/freelance-xp-4.jpg?v=2"]],   // одно фото: приложение Rush и сайт ORSY. Были ещё freelance-xp.jpg (слайды Milda), freelance-xp-2.jpg?v=2 (приложение с котом) и freelance-xp-3.jpg (сайт студии)
+      imgs: [["img/freelance-xp-4.avif?v=2"]],   // одно фото: приложение Rush и сайт ORSY. Были ещё freelance-xp.jpg (слайды Milda), freelance-xp-2.jpg?v=2 (приложение с котом) и freelance-xp-3.jpg (сайт студии)
       points: [
         ["Creative projects for an art director.", "5+ projects since 2024: she hands over part of her client work, I lead it from brief to handoff, and she reviews the key decisions. Expressive websites, landing pages and brand identity concepts, including a design studio’s own site we’re now building for Awwwards."],
         ["Personnel Medic.", "I redesigned a private clinic’s website for its patients in Polish, Russian and Ukrainian, with a clearer way to book a visit and WCAG AA contrast. On mobile it passes Core Web Vitals for real visitors (LCP 1.7 s).", [["See case ↓", "#case-personnel-medic"]]],
@@ -43,7 +43,7 @@ window.PORTFOLIO = {
       period: "October 2026 – December 2026",
       company: "Digital Impact Technology",
       role: "Product Designer, AI products",
-      img: "img/dit-xp.jpg?v=3",   // без чёрных полей по бокам, 1070×964   // мем с NDA; если убрать фото, вернуть cover: "NDA" — серая плашка с надписью
+      img: "img/dit-xp.avif?v=3",   // без чёрных полей по бокам, 1070×964   // мем с NDA; если убрать фото, вернуть cover: "NDA" — серая плашка с надписью
       intro: "I designed a desktop app for working with AI models privately. Details are under NDA, so this is the shape of the work.",
       points: [
         ["Product thinking.", "I owned design decisions end to end, from spotting and prioritizing UX problems to shipping the fix, and took on product tasks together with the manager."],
@@ -57,7 +57,7 @@ window.PORTFOLIO = {
       company: "Hotburo",
       role: "UI/UX Designer, part-time",
       // несколько фото: сменяют друг друга, пока строка проезжает через кадр; [файл, точка кадрирования]
-      imgs: [["img/hotburo-xp-2.webp", "50% 50%"]],   // одно фото — второе; первое было hotburo-xp.webp, "45% 50%"
+      imgs: [["img/hotburo-xp-2.avif", "50% 50%"]],   // одно фото — второе; первое было hotburo-xp.webp, "45% 50%"
       intro: "At a design studio, I ran 3–4 client projects at a time: some solo, some in a team, talking to clients directly in English and Ukrainian.",
       points: [
         ["Raccoonline.", "I designed the landing page and a full messenger (40+ screens) for a Web3 privacy ecosystem in one visual language, on mobile, desktop and web.", [["See case ↓", "#case-raccoonline"]]],
@@ -68,7 +68,7 @@ window.PORTFOLIO = {
     {
       period: "",
       company: "Internships & education",
-      img: "img/internships-xp.jpg",
+      img: "img/internships-xp.avif",
       role: "",
       points: [
         ["Internship: game server management platform.", "I designed new desktop and mobile screens, dashboards and flows inside an existing design system.", [["Certificate ↗", "https://palinamarkovich.github.io/certificates/Palina_Markovich_Matseboss.pdf"]]],
@@ -87,18 +87,18 @@ window.PORTFOLIO = {
       id: "case-raccoonline",
       cover: ["40+", "screens in the messenger"],
       name: "Raccoonline",
-      logo: { img: "logos/raccoonline.png" },   // с сайта проекта
+      logo: { img: "logos/raccoonline.avif" },   // с сайта проекта
       kind: "Commercial project",
       tags: ["Landing page", "Messenger", "Cross-platform", "Web3"],
       title: "One visual language for a Web3 privacy ecosystem",
       titleCase: "One visual language<br>for a Web3 privacy ecosystem",   // внутри кейса — перенос после «language»
       tldr: "I designed the landing page and a full messenger with 40+ screens, and they now share one visual language with the VPN app.",
-      cardImg: "img/raccoonline-card.jpg?v=1",   // обложка карточки на главной и в All works, 1230×1350 (на всю высоту карточки)
-      img: "img/raccoonline-cover.jpg?v=2",   // обложка карточки, 1254×1140
+      cardImg: "img/raccoonline-card.avif?v=1",   // обложка карточки на главной и в All works, 1230×1350 (на всю высоту карточки)
+      img: "img/raccoonline-cover.avif?v=2",   // обложка карточки, 1254×1140
       imgAlt: "Raccoonline landing page, messenger and VPN app screens",
       /* две вертикальные картинки на странице кейса: [путь, какую часть кадра показать] */
-      imgs: [["img/raccoonline-case-1.jpg?v=4", "50% 50%", "Raccoonline landing page on a laptop held in hand"], ["img/raccoonline-case-2.jpg", "52% 50%", "Raccoonline VPN app: connection and pricing screens"]],
-      wide: ["img/raccoonline-wide.jpg", "50% 50%", "Raccoonline wallet: balance screen on a phone in hand and transaction lists"],   // фото на всю ширину после Decisions, в своих пропорциях
+      imgs: [["img/raccoonline-case-1.avif?v=4", "50% 50%", "Raccoonline landing page on a laptop held in hand"], ["img/raccoonline-case-2.avif", "52% 50%", "Raccoonline VPN app: connection and pricing screens"]],
+      wide: ["img/raccoonline-wide.avif", "50% 50%", "Raccoonline wallet: balance screen on a phone in hand and transaction lists"],   // фото на всю ширину после Decisions, в своих пропорциях
       meta: [["Client", "Raccoonline, Web3"], ["Year", "2026"], ["My role", "UI/UX Designer"], ["Scope", "Landing page, messenger, VPN app features"], ["Team", "UI/UX designer, product designer, client"]],
       problem: "The brand was getting a new visual language, and its products had to read as one ecosystem. The landing page had to explain a complex idea (privacy and decentralization) quickly and with character. The messenger existed only as a few mobile screens, and the VPN app had to grow new features without breaking existing flows.",
       decisions: [
@@ -115,17 +115,17 @@ window.PORTFOLIO = {
       id: "case-personnel-medic",
       cover: ["1.7 s", "LCP on mobile"],
       name: "Personnel Medic",
-      logo: { img: "logos/personnelmedic.png" },   // с сайта проекта
+      logo: { img: "logos/personnelmedic.avif" },   // с сайта проекта
       kind: "Commercial project",
       tags: ["UX audit", "Website redesign", "Accessibility", "Healthcare"],
       title: "Clinic’s website<br>in three languages",   // перенос: заголовок в две строки
       tldr: "I redesigned the site: two new languages, a clearer way to book a visit, and it passes Core Web Vitals on mobile.",
-      cardImg: "img/personnel-medic-card.jpg?v=1",   // обложка карточки на главной и в All works, 1230×1350 (на всю высоту карточки)
-      img: "img/personnel-medic-cover.jpg?v=3",   // обложка карточки, 1254×1140. Цифры — PageSpeed 29.11.2026, Chrome UX Report
+      cardImg: "img/personnel-medic-card.avif?v=1",   // обложка карточки на главной и в All works, 1230×1350 (на всю высоту карточки)
+      img: "img/personnel-medic-cover.avif?v=3",   // обложка карточки, 1254×1140. Цифры — PageSpeed 29.11.2026, Chrome UX Report
       imgAlt: "Personnel Medic logo over a doctor in navy scrubs checking a smartwatch",
-      imgs: [["img/personnel-medic-8.jpg", "50% 50%", "Personnel Medic telemedicine page on desktop and the native-language section on mobile"], ["img/personnel-medic-7.jpg", "50% 50%", "Personnel Medic specialist cards with prices"]],
-      imgsMid: [["img/personnel-medic-6.jpg", "50% 50%", "Personnel Medic call booking flow: specialist and time selection"], ["img/personnel-medic-5.jpg", "50% 50%", "Personnel Medic pricing packages, test cards and the mobile home screen in hand"]],   // ряд после Decisions
-      wide: ["img/personnel-medic-wide.jpg?v=3", "50% 50%", "Personnel Medic native-language section on a tablet held in hands"],   // 16:9
+      imgs: [["img/personnel-medic-8.avif", "50% 50%", "Personnel Medic telemedicine page on desktop and the native-language section on mobile"], ["img/personnel-medic-7.avif", "50% 50%", "Personnel Medic specialist cards with prices"]],
+      imgsMid: [["img/personnel-medic-6.avif", "50% 50%", "Personnel Medic call booking flow: specialist and time selection"], ["img/personnel-medic-5.avif", "50% 50%", "Personnel Medic pricing packages, test cards and the mobile home screen in hand"]],   // ряд после Decisions
+      wide: ["img/personnel-medic-wide.avif?v=3", "50% 50%", "Personnel Medic native-language section on a tablet held in hands"],   // 16:9
       wideLast: true,   // длинное фото в самом конце, после Tradeoff
       meta: [["Client", "Personnel Medic, a Wrocław clinic"], ["Year", "2025"], ["My role", "Lead Product Designer"], ["Scope", "UX audit, redesign, two new language versions"], ["Team", "Designer, product manager"]],
       problem: "The clinic’s website was in Polish only, while many of its patients speak Russian or Ukrainian. Booking a visit was hard to find, and heavy 3D assets slowed the site down.",
@@ -150,16 +150,16 @@ window.PORTFOLIO = {
       id: "case-holohoard",
       cover: ["20+", "new components in the design system"],
       name: "HoloHoard",
-      logo: { img: "logos/holohoard.png", bg: "#000" },   // с сайта проекта
+      logo: { img: "logos/holohoard.avif", bg: "#000" },   // с сайта проекта
       kind: "Commercial project",
       tags: ["UX audit", "Design system", "Mobile & Web"],
       title: "Making a growing card catalog easy to navigate",
       tldr: "I audited the navigation, restructured it and added 20+ components to the design system, so new features fit without breaking the product.",
-      cardImg: "img/holohoard-card.jpg?v=1",   // обложка карточки на главной и в All works, 1230×1350 (на всю высоту карточки)
-      img: "img/holohoard-cover.jpg?v=3",   // обложка карточки, 1012×920 (пропорция 1254×1140)
+      cardImg: "img/holohoard-card.avif?v=1",   // обложка карточки на главной и в All works, 1230×1350 (на всю высоту карточки)
+      img: "img/holohoard-cover.avif?v=3",   // обложка карточки, 1012×920 (пропорция 1254×1140)
       imgAlt: "HoloHoard logo above the card catalog on desktop and a card page on mobile",
-      imgs: [["img/holohoard-case-1.jpg", "50% 50%", "HoloHoard set page on desktop and a card page on mobile"], ["img/holohoard-case-2.jpg", "50% 50%", "HoloHoard card collection screens on mobile"]],
-      wide: ["img/holohoard-wide-2.jpg", "50% 0%", "HoloHoard UI kit: cards and collections, 9 component families and 57 variants"],   // UI-кит целиком
+      imgs: [["img/holohoard-case-1.avif", "50% 50%", "HoloHoard set page on desktop and a card page on mobile"], ["img/holohoard-case-2.avif", "50% 50%", "HoloHoard card collection screens on mobile"]],
+      wide: ["img/holohoard-wide-2.avif", "50% 0%", "HoloHoard UI kit: cards and collections, 9 component families and 57 variants"],   // UI-кит целиком
       meta: [["Client", "HoloHoard, trading cards"], ["Year", "2026"], ["My role", "Lead UI/UX Designer"], ["Scope", "UX audit, navigation, design system"], ["Team", "Designer, developer, client"]],
       problem: "The product was growing: new card series and catalogs, and more data per card. The interface had no unified style system, and navigation through large catalogs was getting hard to follow.",
       decisions: [
@@ -188,10 +188,10 @@ window.PORTFOLIO = {
       title: "Home for an artist’s work, where the paintings carry the color",
       titleCase: "Home for an artist’s work,<br>where the paintings<br>carry the color",   // внутри кейса — ровно три строки
       tldr: "I designed and art-directed the site, built it with a frontend developer and keep it updated in code myself.",
-      cardImg: "img/artist-card.jpg?v=1",   // обложка карточки на главной и в All works, 1230×1350 (на всю высоту карточки)
-      img: "img/artist-cover.jpg?v=5",   // обложка карточки, 1254×1140: размытая картина с лодками, по центру — первый экран сайта с работами и именем. Если подтвердится, вернуть «helped attract recruiters and new commissions»
+      cardImg: "img/artist-card.avif?v=1",   // обложка карточки на главной и в All works, 1230×1350 (на всю высоту карточки)
+      img: "img/artist-cover.avif?v=5",   // обложка карточки, 1254×1140: размытая картина с лодками, по центру — первый экран сайта с работами и именем. Если подтвердится, вернуть «helped attract recruiters and new commissions»
       imgAlt: "Sviatlana Markovich website: a list of artworks and her name over an impressionist painting of boats",
-      imgs: [["img/artist-cover.jpg?v=5"], ["img/artist-mobile.jpg", "50% 50%", "Mobile pages of the artist website: decor, her education, about and paintings"]],   // второе фото — мобильные экраны сайта
+      imgs: [["img/artist-cover.avif?v=5"], ["img/artist-mobile.avif", "50% 50%", "Mobile pages of the artist website: decor, her education, about and paintings"]],   // второе фото — мобильные экраны сайта
       meta: [["Client", "Sviatlana Markovich, artist"], ["Year", "2025"], ["My role", "Lead Designer"], ["Scope", "Website design, later updates in code"], ["Team", "Designer, frontend developer"]],
       problem: "Her work was scattered across Behance and Instagram, with no single place that showed its full range in her own visual voice and presented the services she offers. The site had to present very different mediums without the interface competing with the art.",
       decisions: [
@@ -201,7 +201,7 @@ window.PORTFOLIO = {
         ["Designed with a developer, kept up by me.", "I designed the site together with a frontend developer and make later changes in code myself."]
       ],
       results: { text: "14 works from 2015–2025 collected in one place: paintings, a hand-painted jacket, a painted dresser, a shopper bag and packaging, each in its own window. Her three services, custom paintings, print design and interior design, now have their own section." },
-      video: ["img/artist-site.mp4", "img/artist-site-poster.jpg", "Scrolling through the artist website: gallery on the first screen, her story, services, paintings, decor and contacts"],   // запись сайта, курсор убран
+      video: ["img/artist-site.mp4", "img/artist-site-poster.avif", "Scrolling through the artist website: gallery on the first screen, her story, services, paintings, decor and contacts"],   // запись сайта, курсор убран
       link: ["Artist website ↗", "https://lana-markovich.github.io/"]
     }
   ],
@@ -211,7 +211,7 @@ window.PORTFOLIO = {
       name: "Anatoliy Shovkovyi",
       role: "CEO of HotBuro Agency",
       title: "The person I handed the hardest parts of a project to",   // заголовок строки отзыва — до трёх строк
-      avatar: "img/review-anatoliy.png",   // фото из его профиля LinkedIn
+      avatar: "img/review-anatoliy.avif",   // фото из его профиля LinkedIn
       linkedin: "",   // TODO: ссылка на этот отзыв в LinkedIn — Палина пришлёт
       // первый абзац отзыва — крупно, остальные — колонками
       pull: "Palina worked with me at Hotburo as a UI/UX designer, and she quickly became the person I handed the hardest parts of a project to.",
@@ -225,7 +225,7 @@ window.PORTFOLIO = {
     {
       name: "Kirill Sakun",
       role: "Frontend developer",
-      avatar: "img/review-kirill.jpg",
+      avatar: "img/review-kirill.avif",
       title: "Excellent designer-to-dev communication",   // заголовок строки отзыва
       // подзаголовок — остальной текст отзыва
       pull: "Great awareness of design decisions’ cost and very result-oriented. Would like to work on another project together.",
@@ -235,7 +235,7 @@ window.PORTFOLIO = {
       name: "Monika Bernotaviciute",
       title: "Very well received by our team",   // заголовок строки отзыва
       role: "Private Label Development Manager",   // также Product Quality Standards and Compliance Manager, Management
-      avatar: "img/review-monolith.png",   // логотип компании Monolith вписан в круг
+      avatar: "img/review-monolith.avif",   // логотип компании Monolith вписан в круг
       avatarLogo: true,
       // отзыв короткий: первая фраза — крупно (заголовок), остальное — подзаголовком сразу под ней, без «Read full review»
       pull: "Palina delivered the Milda presentation, and it was very well received by our team.",
@@ -253,8 +253,8 @@ window.PORTFOLIO = {
       kind: "Personal project",
       tags: ["Product from scratch", "UX research", "iOS, Android & Tablet"],
       // в кейсе четыре фото сверху (две строки по два) и одно на всю ширину после Decisions
-      imgs: [["img/artpass-4.jpg", "50% 50%", "ArtPass profile screen on a phone in hand"], ["img/artpass-2.jpg", "50% 50%", "ArtPass checkout and sign-in screens on tablet"], ["img/artpass-3.jpg", "50% 50%", "ArtPass ticket selection, contact details and payment on mobile"], ["img/artpass-1.jpg", "50% 50%", "ArtPass user persona: Kim, 22, visiting Paris alone"]],
-      wide: ["img/artpass-wide.jpg", "50% 50%", "ArtPass screens: profile, booking cancellation, filters, date picker and password"],
+      imgs: [["img/artpass-4.avif", "50% 50%", "ArtPass profile screen on a phone in hand"], ["img/artpass-2.avif", "50% 50%", "ArtPass checkout and sign-in screens on tablet"], ["img/artpass-3.avif", "50% 50%", "ArtPass ticket selection, contact details and payment on mobile"], ["img/artpass-1.avif", "50% 50%", "ArtPass user persona: Kim, 22, visiting Paris alone"]],
+      wide: ["img/artpass-wide.avif", "50% 50%", "ArtPass screens: profile, booking cancellation, filters, date picker and password"],
       meta: [["Product", "ArtPass, art events app"], ["Year", "2025"], ["My role", "Product Designer (solo)"], ["Scope", "Research, IA, user flows, wireframes, UI"]],
       problem: "Booking tickets to exhibitions, concerts and performances is scattered across platforms that each solve only part of the task. The app had to work for very different people, from a student in Warsaw to a 59-year-old tourist in Paris who doesn’t speak French.",
       decisions: "I kept the price and the buy button pinned on the event page and showed every fee upfront at checkout, so nobody books with doubts.",
@@ -267,11 +267,11 @@ window.PORTFOLIO = {
       logo: { img: "logos/spherix.svg", bg: "#fff", scale: .7 },   // знак Spherix из макета, синий на белом круге
       kind: "Personal project",
       tags: ["Landing page", "Desktop & Mobile"],
-      imgs: [["img/premium-car-hero.jpg", "50% 50%", "Premium Car Exhibition hero: a silver supercar under the headline Experience the World’s Most Exclusive Cars in One Place"],
-        ["img/premium-car-devices.jpg", "50% 50%", "Premium Car Exhibition on laptop and desktop mockups: subscribe field, ticker lines and the How much? block"]],   // сверху: герой и макеты на устройствах
-      imgsMid: [{ video: "img/premium-car.mp4?v=2", poster: "img/premium-car-poster.jpg?v=2", alt: "Premium Car Exhibition: the When? / How much? / Where? block, headings scramble into symbols on hover" },
-        ["img/premium-car-kit.jpg", "50% 50%", "Premium Car Exhibition UI kit, helmet hover states, mobile menu and mobile screens"]],   // после Decisions: видео и UI-кит
-      wide: ["img/premium-car-overview.jpg", "", "Premium Car Exhibition landing page overview: hero, ticker lines, helmets, reviews and ticket reservation"],
+      imgs: [["img/premium-car-hero.avif", "50% 50%", "Premium Car Exhibition hero: a silver supercar under the headline Experience the World’s Most Exclusive Cars in One Place"],
+        ["img/premium-car-devices.avif", "50% 50%", "Premium Car Exhibition on laptop and desktop mockups: subscribe field, ticker lines and the How much? block"]],   // сверху: герой и макеты на устройствах
+      imgsMid: [{ video: "img/premium-car.mp4?v=2", poster: "img/premium-car-poster.avif?v=2", alt: "Premium Car Exhibition: the When? / How much? / Where? block, headings scramble into symbols on hover" },
+        ["img/premium-car-kit.avif", "50% 50%", "Premium Car Exhibition UI kit, helmet hover states, mobile menu and mobile screens"]],   // после Decisions: видео и UI-кит
+      wide: ["img/premium-car-overview.avif", "", "Premium Car Exhibition landing page overview: hero, ticker lines, helmets, reviews and ticket reservation"],
       wideLast: true,   // общий вид лендинга — в самом конце
       meta: [["Project", "Car exhibition landing"], ["Year", "2026"], ["My role", "UI Designer (solo)"], ["Scope", "Concept and UI for desktop and mobile"]],
       problem: "A concept landing page for a premium car exhibition. It had to sell exclusivity and motion through a minimal interface, and still lead visitors step by step to booking a ticket.",
