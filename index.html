@@ -8,9 +8,48 @@
   <meta name="color-scheme" content="light">
   <link rel="preload" href="fonts/Ronzino-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/OrticaLinear-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=433">
+  <link rel="stylesheet" href="styles.css?v=438">
+  <!-- прелоадер: один раз за визит; при «уменьшить движение» не показываем -->
+  <script>(() => { try { if (sessionStorage.getItem('pm-hello') || matchMedia('(prefers-reduced-motion: reduce)').matches) return; sessionStorage.setItem('pm-hello', '1'); document.documentElement.classList.add('pl-on'); } catch (e) {} })();</script>
 </head>
 <body>
+  <!-- прелоадер, как на blindsight.space, но внутри сетки страницы: левая колонка видна сразу,
+       область контента закрыта белой панелью со счётчиком; красная шторка едет справа налево до боковой панели,
+       на 100% шторка уходит вверх и открывает контент -->
+  <div class="pl" aria-hidden="true">
+    <div class="pl-in">
+      <p class="pl-k">Loading portfolio <span>↘</span></p>
+      <p class="pl-n"><span class="pl-num">0</span>%</p>
+      <p class="pl-t">Hello, I’m Palina Markovich,<br>product &amp; web designer from Wrocław</p>
+    </div>
+    <div class="pl-bar"></div>
+  </div>
+  <script>
+    (() => {
+      const pl = document.querySelector('.pl'), root = document.documentElement;
+      if (!root.classList.contains('pl-on')) { pl.remove(); return; }
+      const bar = pl.querySelector('.pl-bar');
+      bar.append(pl.querySelector('.pl-in').cloneNode(true));   // белая копия текста на шторке: где шторка прошла, текст белый
+      const nums = pl.querySelectorAll('.pl-num');
+      const MIN = 2400, t0 = performance.now();   // не короче 2,4 с, даже если всё уже в кэше
+      let loaded = false, p = 0;
+      addEventListener('load', () => { loaded = true; });
+      setTimeout(() => { loaded = true; }, 8000);   // медленная сеть: не держим дольше 8 с
+      const ease = k => 1 - Math.pow(1 - k, 3);
+      const tick = now => {
+        const k = Math.min(1, (now - t0) / MIN);
+        const target = Math.min(ease(k) * 100, loaded ? 100 : 92);   // пока страница грузится, стоим на 92%
+        p += (target - p) * .12;
+        if (loaded && k === 1 && p > 99.6) p = 100;
+        nums.forEach(n => { n.textContent = Math.floor(p); });
+        bar.style.clipPath = `inset(0 0 0 ${100 - p}%)`;
+        if (p < 100) return requestAnimationFrame(tick);
+        setTimeout(() => { pl.classList.add('is-done'); root.classList.add('pl-done'); }, 300);
+        setTimeout(() => pl.remove(), 1800);
+      };
+      requestAnimationFrame(tick);
+    })();
+  </script>
   <!--
     Концепт C. Каркас концепта B: закреплённая колонка слева, компактные карточки,
     подробности кейса в модальном окне. Тексты из main (content.js), кроме последнего экрана.
