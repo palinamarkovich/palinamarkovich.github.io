@@ -808,7 +808,7 @@ img { display: block; max-width: 100%; }
 
 /* ---------- Прелоадер главной (как на blindsight.space, внутри сетки страницы) ----------
    Левая колонка видна сразу. Область контента закрыта белой панелью: внизу слева подпись, крупный счётчик
-   процентов и строка «Hello, I’m Palina Markovich…». Красная шторка едет справа налево до боковой панели,
+   процентов (имя и приветствие не повторяем — они уже в левой колонке). Красная шторка едет справа налево до боковой панели,
    текст под ней белый (копия текста внутри шторки). На 100% шторка уезжает вверх, контент мягко всплывает.
    Логика — в инлайн-скрипте index.html. */
 .pl { position: fixed; z-index: 100; top: var(--gap); right: var(--gap); bottom: var(--gap); left: calc(var(--side) + var(--gap) * 2); background: var(--panel); color: var(--ink);
@@ -819,7 +819,6 @@ img { display: block; max-width: 100%; }
 .pl-bar .pl-k { color: inherit; }
 .pl-k span { display: inline-block; margin-left: 2px; }
 .pl-n { margin: 0; font-size: clamp(120px, 14vw, 220px); font-weight: 400; line-height: .8; --ls: -.05em; font-variant-numeric: tabular-nums; }
-.pl-t { margin: 32px 0 0; font-family: var(--font-head); font-size: var(--t1); line-height: 1.3; text-transform: uppercase; --ls: 0; }
 .pl.is-done { clip-path: inset(0 0 100% 0); }   /* шторка вместе с панелью уезжает вверх */
 @media (max-width: 960px) { .pl { top: calc(var(--gap) + 48px); left: var(--gap); } }   /* телефон и планшет: под полосой ссылок, на всю ширину */
 /* пока идёт прелоадер: прокрутка заблокирована, контент чуть ниже и прозрачный; колонка слева видна сразу */
