@@ -40,7 +40,7 @@
   const stackTops = () => stack.forEach(c => {
     if (!stackPhone.matches) { c.style.removeProperty('--stk'); return; }
     const gap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gap')) || 8;
-    c.style.setProperty('--stk', `${Math.min(gap + 48, innerHeight - c.offsetHeight - gap)}px`);
+    c.style.setProperty('--stk', `${Math.min(gap + (document.querySelector('.side-cta').offsetHeight || 48), innerHeight - c.offsetHeight - gap)}px`);
   });
   /* «тяжёлая» секция: пока карточки ложатся в стопку, секция едет в SLOW раз медленнее прокрутки.
      Раскладка та же (зазоры, прилипание, анимация стопки) — просто как будто страница прокручена на v, а не на scrollY:

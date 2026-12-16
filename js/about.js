@@ -60,7 +60,7 @@
     if (abHover) return;
     // планшет и телефон: подсвечена строка, через которую проходит середина экрана под закреплённой полосой ссылок
     if (abNarrow.matches) {
-      const bar = 48, line = bar + (innerHeight - bar) / 2 - abBox.getBoundingClientRect().top;
+      const bar = document.querySelector('.side-cta').offsetHeight || 48, line = bar + (innerHeight - bar) / 2 - abBox.getBoundingClientRect().top;
       const r = line >= 0 && line < abBox.offsetHeight ? abItems.find(r => line < r.offsetTop + r.offsetHeight) : null;
       if (r === abAuto) return;
       abAuto = r;

@@ -471,7 +471,7 @@ img { display: block; max-width: 100%; }
 .ab-list--hot {
   background: var(--red); color: var(--on-red); pointer-events: none;
   clip-path: inset(0 0 100% 0);   /* до первого наведения полоса схлопнута у верхнего края */
-  transition: clip-path .6s cubic-bezier(.445, .05, .55, .95);
+  transition: clip-path .9s cubic-bezier(.22, 1, .36, 1); will-change: clip-path;   /* мягкое торможение: полоса плавно доезжает до строки */
 }
 /* строка: название | кадр 3:2 | описание | номер справа */
 .ab-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 1fr) minmax(0, 5fr) 72px; align-items: center; padding: 0 var(--ab-pad); border-top: 1px solid var(--line); }   /* всё по центру строки по вертикали */
@@ -605,12 +605,12 @@ img { display: block; max-width: 100%; }
 }
 /* планшет: стопка карточек тоже работает, карточки прилипают под закреплённой полосой ссылок (48px) */
 @media (min-width: 681px) and (max-width: 960px) {
-  #cases > .card:not(:has(+ .see-all)) { top: calc(var(--gap) + 48px); }   /* последняя не прилипает */
+  #cases > .card:not(:has(+ .see-all)) { top: calc(var(--gap) + 48px + env(safe-area-inset-top)); }   /* последняя не прилипает */
 }
 /* телефон: стопка тоже работает. Карточка прилипает под полосой ссылок, а если она выше экрана —
    когда покажется целиком (отступ сверху задаёт скрипт в --stk); следующая наезжает на неё */
 @media (max-width: 680px) {
-  .card { top: var(--stk, calc(var(--gap) + 48px)); }
+  .card { top: var(--stk, calc(var(--gap) + 48px + env(safe-area-inset-top))); }
   .card:has(+ .see-all) { top: auto; }
 }
 @media (max-width: 960px) {
@@ -638,7 +638,7 @@ img { display: block; max-width: 100%; }
   /* «Tab pill»: под открытым кейсом едет красная плашка, плашки табов прозрачные */
   /* таб-бар: белая карточка, под открытым кейсом едет акцентная (красная) выпуклая плашка с мягкой тенью и бликом сверху. Углы прямые — как во всём проекте (--r: 0) */
   /* таб-бар — отдельная белая карточка, как остальные блоки кейса: с полями от краёв экрана, прилипает под шапкой с зазором */
-  .cs-list--m { margin: 0 0 var(--gap); top: calc(56px + 4px); padding: 8px; background: var(--panel); box-shadow: 0 2px 12px rgb(0 0 0 / .06); }
+  .cs-list--m { margin: 0 0 var(--gap); top: calc(56px + 4px + env(safe-area-inset-top)); padding: 8px; background: var(--panel); box-shadow: 0 2px 12px rgb(0 0 0 / .06); }
   /* при прокрутке шапка кейса и таб-бар становятся стеклом: полупрозрачный фон + размытие того, что проезжает под ними */
   .side--case, .cs-list--m { transition: background-color .25s ease, -webkit-backdrop-filter .25s ease, backdrop-filter .25s ease; }
   .is-scrolled .side--case, .is-scrolled .cs-list--m { background: rgb(255 255 255 / .6); -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5); }
@@ -820,7 +820,7 @@ img { display: block; max-width: 100%; }
 .pl-k span { display: inline-block; margin-left: 2px; }
 .pl-n { margin: 0; font-size: clamp(120px, 14vw, 220px); font-weight: 400; line-height: .8; --ls: -.05em; font-variant-numeric: tabular-nums; }
 .pl.is-done { clip-path: inset(0 0 100% 0); }   /* шторка вместе с панелью уезжает вверх */
-@media (max-width: 960px) { .pl { top: calc(var(--gap) + 48px); left: var(--gap); } }   /* телефон и планшет: под полосой ссылок, на всю ширину */
+@media (max-width: 960px) { .pl { top: calc(var(--gap) + 48px + env(safe-area-inset-top)); left: var(--gap); } }   /* телефон и планшет: под полосой ссылок, на всю ширину */
 /* пока идёт прелоадер: прокрутка заблокирована, контент чуть ниже и прозрачный; колонка слева видна сразу */
 html.pl-on:not(.pl-done) { overflow: hidden; }
 html.pl-on .main { opacity: 0; translate: 0 40px; transition: opacity 1.4s cubic-bezier(.22, 1, .36, 1) .35s, translate 1.4s cubic-bezier(.22, 1, .36, 1) .35s; }
@@ -831,10 +831,16 @@ html.pl-on.pl-done .main { opacity: 1; translate: none; }
 .ic { display: inline-block; width: .72em; height: .72em; vertical-align: -.02em; overflow: visible; fill: none; stroke: currentColor; stroke-width: max(1.1px, .065em); stroke-linecap: square; stroke-linejoin: miter; }
 .ic path { vector-effect: non-scaling-stroke; }
 
-/* ---------- Шапки на телефоне и планшете — стекло, как прилипающая шапка кейса на вебе ---------- */
+/* ---------- Шапки на телефоне и планшете — одно стекло со строкой статуса (время, батарея) ----------
+   Шапка заходит под строку статуса (viewport-fit=cover + отступ safe-area), без линии снизу,
+   тот же полупрозрачный цвет фона страницы, что у прилипающей шапки кейса на вебе; в кейсе — стекло сразу, не только при прокрутке */
 @media (max-width: 960px) {
-  .side:not(.side--case) .side-cta, .is-scrolled .side--case { background: rgb(240 240 240 / .55); -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4); border-bottom-color: rgb(0 0 0 / .06); }
+  .side:not(.side--case) .side-cta, .side--case, .is-scrolled .side--case { background: rgb(240 240 240 / .6); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border-bottom-color: transparent; }
+  .side:not(.side--case) .side-cta { padding-top: calc(12px + env(safe-area-inset-top)); }
+  .side--case { height: calc(56px + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); }
+  .layout { padding-top: calc(var(--gap) + 48px + env(safe-area-inset-top)); }
+  .theme-sw { top: calc(12px + env(safe-area-inset-top)); }
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .side:not(.side--case) .side-cta, .is-scrolled .side--case { background: rgb(240 240 240 / .92); }
+    .side:not(.side--case) .side-cta, .side--case, .is-scrolled .side--case { background: rgb(240 240 240 / .94); }
   }
 }
