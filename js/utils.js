@@ -56,5 +56,39 @@ window.PM = (() => {
     addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; fn(); } });
   };
 
-  return { D, $, pad, clamp, ext, caseUrl, all, year, kindDot, initials, logo, reduceMotion, frame, onLayoutResize, onWidthResize };
+  /* стрелки — тонкими SVG-иконками вместо символов ↗ → ← ↓: на iPhone и части Android символы
+     рисуются цветными эмодзи. Любая стрелка в тексте страницы (и в том, что скрипты дорисуют позже)
+     заменяется на <svg class="ic"> того же цвета и размера, что текст вокруг */
+  const ARROW = {
+    '→': 'M2 8h12M9 3l5 5-5 5',
+    '←': 'M14 8H2M7 3 2 8l5 5',
+    '↓': 'M8 2v12M3 9l5 5 5-5',
+    '↑': 'M8 14V2M3 7l5-5 5 5',
+    '↗': 'M3 13 13 3M5 3h8v8',
+    '↘': 'M3 3l10 10M13 5v8H5'
+  };
+  const ARROW_RE = /[↗↘→←↓↑]/;
+  const icon = ch => `<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="${ARROW[ch]}"/></svg>`;
+  const SKIP = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'OPTION', 'TITLE', 'svg']);
+  const swapArrows = root => {
+    const nodes = [];
+    if (root.nodeType === 3) nodes.push(root);
+    else if (root.nodeType === 1) {
+      const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      while (tw.nextNode()) nodes.push(tw.currentNode);
+    }
+    for (const n of nodes) {
+      if (!ARROW_RE.test(n.data) || !n.parentNode || SKIP.has(n.parentNode.nodeName) || n.parentNode.closest('svg')) continue;
+      const tpl = document.createElement('template');
+      tpl.innerHTML = n.data.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]).replace(/[↗↘→←↓↑]/g, icon);
+      n.replaceWith(tpl.content);
+    }
+  };
+  // после всех скриптов страницы (defer) и дальше — за всем, что они дорисуют
+  document.addEventListener('DOMContentLoaded', () => {
+    swapArrows(document.body);
+    new MutationObserver(list => { for (const m of list) for (const n of m.addedNodes) swapArrows(n); }).observe(document.body, { childList: true, subtree: true });
+  });
+
+  return { D, $, pad, clamp, ext, caseUrl, all, year, kindDot, initials, logo, reduceMotion, frame, onLayoutResize, onWidthResize, icon };
 })();

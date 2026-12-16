@@ -825,3 +825,16 @@ img { display: block; max-width: 100%; }
 html.pl-on:not(.pl-done) { overflow: hidden; }
 html.pl-on .main { opacity: 0; translate: 0 40px; transition: opacity 1.4s cubic-bezier(.22, 1, .36, 1) .35s, translate 1.4s cubic-bezier(.22, 1, .36, 1) .35s; }
 html.pl-on.pl-done .main { opacity: 1; translate: none; }
+
+/* ---------- Стрелки: тонкие SVG-иконки вместо символов (на телефонах символы становились эмодзи) ----------
+   Размер и цвет — от текста вокруг; линия тонкая и не толстеет на крупных размерах */
+.ic { display: inline-block; width: .72em; height: .72em; vertical-align: -.02em; overflow: visible; fill: none; stroke: currentColor; stroke-width: max(1.1px, .065em); stroke-linecap: square; stroke-linejoin: miter; }
+.ic path { vector-effect: non-scaling-stroke; }
+
+/* ---------- Шапки на телефоне и планшете — стекло, как прилипающая шапка кейса на вебе ---------- */
+@media (max-width: 960px) {
+  .side:not(.side--case) .side-cta, .is-scrolled .side--case { background: rgb(240 240 240 / .55); -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4); border-bottom-color: rgb(0 0 0 / .06); }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .side:not(.side--case) .side-cta, .is-scrolled .side--case { background: rgb(240 240 240 / .92); }
+  }
+}

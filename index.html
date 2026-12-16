@@ -8,7 +8,7 @@
   <meta name="color-scheme" content="light">
   <link rel="preload" href="fonts/Ronzino-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/OrticaLinear-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=439">
+  <link rel="stylesheet" href="styles.css?v=440">
   <!-- прелоадер: один раз за визит; при «уменьшить движение» не показываем -->
   <script>(() => { try { if (sessionStorage.getItem('pm-hello') || matchMedia('(prefers-reduced-motion: reduce)').matches) return; sessionStorage.setItem('pm-hello', '1'); document.documentElement.classList.add('pl-on'); } catch (e) {} })();</script>
 </head>
@@ -18,7 +18,7 @@
        на 100% шторка уходит вверх и открывает контент -->
   <div class="pl" aria-hidden="true">
     <div class="pl-in">
-      <p class="pl-k">Loading portfolio <span>↘</span></p>
+      <p class="pl-k">Loading portfolio <span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 5v8H5"/></svg></span></p>
       <p class="pl-n"><span class="pl-num">0</span>%</p>
     </div>
     <div class="pl-bar"></div>
@@ -67,7 +67,7 @@
 
       <!-- навигация-барабан — посередине колонки -->
       <nav class="toc" aria-label="Sections">
-        <span class="toc-arrow" aria-hidden="true">→</span>
+        <span class="toc-arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
         <a href="#about" data-s="about"><i>01</i>About me</a>
         <a href="#works" data-s="works"><i>02</i>Works</a>
         <a href="#experience" data-s="experience"><i>03</i>Experience</a>
@@ -76,9 +76,9 @@
 
       <!-- ссылки и выбор темы — внизу колонки -->
       <div class="side-cta">
-        <a class="btn-t" href="#" data-link="mail">Email <span aria-hidden="true">↗</span></a>
-        <a class="btn-t" href="#" data-link="telegram" target="_blank" rel="noopener">Telegram <span aria-hidden="true">↗</span></a>
-        <a class="btn-t" href="#" data-link="cv" target="_blank" rel="noopener">CV <span aria-hidden="true">↗</span></a>
+        <a class="btn-t" href="#" data-link="mail">Email <span aria-hidden="true"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a>
+        <a class="btn-t" href="#" data-link="telegram" target="_blank" rel="noopener">Telegram <span aria-hidden="true"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a>
+        <a class="btn-t" href="#" data-link="cv" target="_blank" rel="noopener">CV <span aria-hidden="true"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a>
       </div>
 
     </aside>
@@ -114,10 +114,10 @@
   </div>
 
   <script src="content.js?v=93" defer></script>
-  <script src="js/utils.js?v=1" defer></script>
+  <script src="js/utils.js?v=2" defer></script>
   <script src="js/home.js?v=1" defer></script>
   <script src="js/letter.js?v=1" defer></script>
-  <script src="js/about.js?v=1" defer></script>
+  <script src="js/about.js?v=2" defer></script>
   <script src="js/cards.js?v=1" defer></script>
   <script src="js/experience.js?v=1" defer></script>
   <script src="js/reviews.js?v=1" defer></script>
