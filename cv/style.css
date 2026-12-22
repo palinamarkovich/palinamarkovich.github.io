@@ -546,8 +546,8 @@
 @media print {
 	:root {
 		/* Use browser default margins for print */
-		--body--inline-padding: 0;
-		--body--block-padding: 0;
+		--body--inline-padding: 0px;
+		--body--block-padding: 0px;   /* with a unit, so calc() with it stays valid */
 		--body--max-inline-size: 100%;
 	}
 
@@ -555,5 +555,36 @@
 	body {
 		print-color-adjust: exact;
 		-webkit-print-color-adjust: exact;
+	}
+
+	/* tighter rhythm so the CV fits on two pages */
+	.header {
+		margin-block-end: 1.75rem;
+	}
+	.header__nav {
+		padding-block-end: 10px;
+		margin-block-end: 0.75rem;
+	}
+	.main {
+		row-gap: 1.75rem;
+	}
+	.section::before {
+		margin-block: 0.25rem 0.5rem;
+	}
+	.list {
+		gap: 1.25em;   /* between jobs */
+	}
+	.experience .experience-item .experience-item__list {
+		gap: 0.45em;   /* between bullets of one job */
+	}
+	.experience .experience-item .experience-item__header {
+		margin-block-end: 0.6rem;
+	}
+	.list.list--grid {
+		--list-grid-row-gap: 0.75em;
+	}
+	.experience-item__list .item,
+	.works {
+		break-inside: avoid;
 	}
 }
