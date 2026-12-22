@@ -387,6 +387,9 @@ img { display: block; max-width: 100%; }
 /* кавычки крупнее текста, акцентным шрифтом: открывающая перед заголовком, закрывающая — в конце отзыва */
 .rv-qm { display: inline-block; margin-right: .06em; font-family: var(--font-head); color: var(--red-text); font-size: 3.6em; line-height: 0; vertical-align: -.42em; }
 .rv-qm--end { margin: 0 0 0 .08em; font-size: 2.4em; vertical-align: -.5em; }
+/* веб: красная кавычка — только у открытого отзыва, у остальных серая, как их заголовки */
+.rv-qm { transition: color .6s cubic-bezier(.445, .05, .55, .95); }
+@media (min-width: 961px) { .rv-row:not(.is-on) .rv-qm { color: var(--ink-50); } }
 .rv-row.is-on .rv-q--empty { color: var(--ink-50); }
 .rv-body { grid-column: 4 / -1; min-width: 0; }
 .rv-text { max-width: 700px; font-size: 17px; line-height: 1.45; color: var(--ink-70); text-wrap: pretty; }   /* отзыв целиком, наборный 14px */
