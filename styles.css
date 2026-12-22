@@ -410,7 +410,7 @@ img { display: block; max-width: 100%; }
 @media (max-width: 960px) {
   .rv { --cols: 120px minmax(0, 1fr); }
   .rv-frame { display: none; }
-  .rv-q { font-size: 18px; }   /* на планшете и телефоне заголовки прежние */
+  .rv-q { font-size: 22px; }   /* на планшете и телефоне заголовки на шаг меньше веба */
   .rv-row { gap: 0 24px; }
   .rv-fold { grid-template-rows: 1fr; opacity: 1; transition: none; }
   /* планшет и телефон: у отзывов никаких анимаций — строки не растут, не гаснут и не проявляются при прокрутке */
@@ -428,13 +428,13 @@ img { display: block; max-width: 100%; }
   .rv-head { grid-row: 2; }
   .rv-sp { display: none; }
   .rv-who { max-width: none; padding-bottom: 8px; }
-  .rv-body { margin-top: 16px; }
+  .rv-body { margin-top: 4px; }   /* от заголовка до текста — 4px */
 }
 @media (max-width: 680px) {
   .rv { --cols: 56px minmax(0, 1fr); padding: 0 20px; }
   .rv-row { gap: 0 14px; padding: 32px 0; }
   .rv-ph { grid-row: 1 / span 2; font-size: 16px; }
-  .rv-q { font-size: 18px; }
+  .rv-q { font-size: 22px; }   /* телефон: 22px */
 }
 @media (max-width: 960px) {
   .rv { --cols: 80px minmax(0, 1fr); }   /* фото меньше: рядом с ним имя и должность */
@@ -445,7 +445,7 @@ img { display: block; max-width: 100%; }
   .rv-who b { display: block; }
   .rv-c { display: none; }
   .rv-role { display: block; margin-top: 2px; }
-  .rv-head { grid-column: 1 / -1; grid-row: 2; margin-top: 20px; }
+  .rv-head { grid-column: 1 / -1; grid-row: 2; margin-top: 24px; }   /* телефон: от фото до заголовка на 20% больше (было 20) */
   .rv-body { grid-column: 1 / -1; grid-row: 3; }
   /* длинный отзыв свёрнут до 8 строк, низ гаснет; кнопка разворачивает */
   .rv-long .rv-text { max-height: calc(1.45em * 8); overflow: hidden; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
@@ -455,9 +455,9 @@ img { display: block; max-width: 100%; }
 @media (max-width: 680px) { .rv { --cols: 56px minmax(0, 1fr); } }
 /* планшет: заголовок отзыва того же размера, что в карточках кейсов; дальше от фото с автором, ближе к тексту */
 @media (min-width: 681px) and (max-width: 960px) {
-  .rv-q { font-size: 22px; line-height: 1.08; }
-  .rv-head { margin-top: 32px; }
-  .rv-body { margin-top: 12px; }
+  .rv-q { font-size: 26px; line-height: 1.12; }   /* планшет: 26px */
+  .rv-head { margin-top: 38px; }   /* от фото до заголовка на 20% больше (было 32) */
+  .rv-body { margin-top: 4px; }   /* от заголовка до текста — 4px */
 }
 @media (prefers-reduced-motion: reduce) {
   .rv-fold, .rv-img, .rv-img img, .rv-frame { transition: none; }
