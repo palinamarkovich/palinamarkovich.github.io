@@ -1,47 +1,54 @@
-/* Fonts */
+/* Fonts: same as the portfolio — Ronzino for text, Ortica for headings */
 @font-face {
-	font-family: 'SF Pro Display';
-	src: local('SF Pro Display'),
-	url('/fonts/SF-Pro-Display-Regular.woff2') format('woff2');
+	font-family: 'Ronzino';
+	src: url('/fonts/Ronzino-Regular.woff2') format('woff2');
 	font-weight: 400;
 	font-style: normal;
 	font-display: swap;
 }
 
 @font-face {
-	font-family: 'SF Pro Display';
-	src: local('SF Pro Display'),
-	url('/fonts/SF-Pro-Display-Medium.woff2') format('woff2');
+	font-family: 'Ronzino';
+	src: url('/fonts/Ronzino-Medium.woff2') format('woff2');
 	font-weight: 500;
 	font-style: normal;
 	font-display: swap;
 }
 
 @font-face {
-	font-family: 'SF Pro Display';
-	src: local('SF Pro Display'),
-	url('/fonts/SF-Pro-Display-Bold.woff2') format('woff2');
+	font-family: 'Ronzino';
+	src: url('/fonts/Ronzino-Bold.woff2') format('woff2');
 	font-weight: 700;
 	font-style: normal;
 	font-display: swap;
 }
 
 @font-face {
-	font-family: 'ZT Neue Ralewe';
-	src: local('ZT Neue Ralewe'),
-	url('/fonts/ZT-Neue-Ralewe-Italic.woff2') format('woff2');
+	font-family: 'Ronzino';
+	src: url('/fonts/Ronzino-Oblique.woff2') format('woff2');
 	font-weight: 400;
 	font-style: italic;
 	font-display: swap;
 }
 
+@font-face {
+	font-family: 'Ortica';
+	src: url('/fonts/OrticaLinear-Regular.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
 /* Variables */
 :root {
+	/* light theme, accent red from the portfolio */
 	--color--background: #ffffff;
 	--color--background-secondary: #f2f2f2;
 	--color--text: #0c0c0c;
 	--color--text-secondary: #666666;
-	--color--accent: color-mix(in hsl, #0048ff 80%, transparent 20%);
+	--color--accent: #dc1f1f;
+	--font--text: 'Ronzino', 'Helvetica Neue', Arial, sans-serif;
+	--font--heading: 'Ortica', Georgia, serif;
 	--border--base: 1px solid color-mix(in hsl, var(--color--text) 20%, transparent 80%);
 
 	--body--inline-padding: clamp(1rem, 5vw, 2rem);
@@ -81,7 +88,8 @@
 }
 /* Main styles */
 .body {
-	font-family: 'SF Pro Display', sans-serif;
+	font-family: var(--font--text);
+	letter-spacing: 0;
 	line-height: 1.4;
 	color: var(--color--text);
 	background-color: var(--color--background);
@@ -177,11 +185,15 @@
 	font-weight: 500;
 
 	&:is(.heading--xl, .heading--lg) {
-		font-family: 'SF Pro Display', sans-serif;
+		font-family: var(--font--heading);
+		font-weight: 400;
+		line-height: 1.2;
+		text-transform: uppercase;
+		letter-spacing: -0.02em;
 	}
 
 	&.heading--lg {
-		font-size: 2rem;
+		font-size: 26px;
 	}
 
 	&.heading--md {
@@ -190,10 +202,10 @@
 	}
 
 	&.heading--accent {
-		font-family: 'ZT Neue Ralewe', serif;
-		font-style: italic;
+		font-family: var(--font--heading);
 		font-weight: 400;
-		letter-spacing: -0.01em;
+		text-transform: uppercase;
+		letter-spacing: -0.02em;
 		color: var(--color--accent);
 	}
 }
@@ -208,16 +220,9 @@
 
 /* Sections */
 
-.top-nav {
-	display: flex;
-	justify-content: center;
-	margin-block-end: 1.5rem;
-}
-
 .top-nav__link {
 	display: inline-flex;
 	gap: 0.4em;
-	padding-block: 0.5rem;
 	color: var(--color--accent);
 	text-decoration: underline;
 	text-decoration-color: color-mix(in hsl, currentColor 30%, transparent);
@@ -232,36 +237,38 @@
 	}
 }
 
+/* header: Portfolio link at the top right over a rule, then the name in one line across the content width */
 .header {
 	container-type: inline-size;
-	container-name: header;
-	width: 100%;
-	aspect-ratio: 3.9 / 1;
-	position: relative;
-	margin-block-end: 3.5rem;
+	margin-block: calc(16px - var(--body--block-padding)) calc(3.5rem * 1.15);
+}
 
-	.name {
-		position: relative;
-		z-index: 2;
-		inline-size: 100%;
-		block-size: 100%;
-		font-size: clamp(2.75rem, 14.5cqw, 10rem);
-		font-weight: 400;
-		line-height: 1;
-		letter-spacing: -0.02em;
-		display: flex;
-		justify-content: space-between;
-		.last-name {
-			align-self: flex-end;
-		}
-	}
+.header__nav {
+	display: flex;
+	justify-content: flex-end;
+	padding-block-end: 16px;
+	margin-block-end: 1.5rem;
+	border-block-end: var(--border--base);
+}
 
-	.job-title {
-		position: absolute;
-		z-index: 1;
-		inset-block-start: 36.2%;
-		inset-inline-start: 23.9%;
-		font-size: clamp(1.25rem, 6.5cqw, 4.5rem);
+.header__name {
+	display: flex;
+	justify-content: space-between;
+	gap: 0.25em;
+	margin: 0;
+	font-family: var(--font--heading);
+	font-size: 9.6cqw;   /* the line fills the content width */
+	font-weight: 400;
+	line-height: 0.95;
+	letter-spacing: -0.03em;
+	text-transform: uppercase;
+	white-space: nowrap;
+	color: var(--color--text);
+
+	/* on a phone one line is too small to read: stack it */
+	@media (max-width: 47.5rem) {
+		flex-direction: column;
+		font-size: 15.9cqw;
 	}
 }
 
@@ -480,7 +487,7 @@
 		container-name: work;
 		.link {
 			display: block;
-			color: var(--color--background);
+			color: #ffffff;
 			border-radius: 0.5em;
 			overflow: hidden;
 			&:hover {
@@ -548,13 +555,5 @@
 	body {
 		print-color-adjust: exact;
 		-webkit-print-color-adjust: exact;
-	}
-	.header {
-		.job-title {
-			font-size: 4rem;
-		}
-		.name {
-			font-size: 9rem;
-		}
 	}
 }

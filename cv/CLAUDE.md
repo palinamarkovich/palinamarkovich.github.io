@@ -68,9 +68,11 @@ CSS custom properties in `:root`:
 - Layout: `--body--max-inline-size` (75rem max width)
 
 ### Font Loading
-Uses @font-face with `font-display: swap` for:
-- SF Pro Display (Regular 400, Medium 500, Bold 700)
-- ZT Neue Ralewe (Italic 400) - used for accent headings
+Same fonts as the portfolio, `font-display: swap`:
+- Ronzino (400, 500, 700, italic 400) — body text
+- Ortica Linear (400) — name, role and section headings, uppercase
+
+Light theme: black text on white, accent red #dc1f1f for links and accents.
 
 ### Deployment
 - GitHub Actions (`.github/workflows/deploy.yml`) builds with Vite and deploys the `dist/` artifact to GitHub Pages on every push to `master`. This requires the repo's Pages source to be set to "GitHub Actions" (not "Deploy from a branch"). Build output is not committed.
