@@ -355,10 +355,9 @@ img { display: block; max-width: 100%; }
    Активная строка (по прокрутке или под мышью) разворачивается: над заголовком — чей отзыв, справа — отзыв целиком */
 .rv { --ph: 120px; position: relative; --cols: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 1fr) minmax(0, 5fr) 72px; display: grid; grid-template-columns: var(--cols); padding: 0 28px; background: var(--panel); }
 @media (min-width: 1181px) { .rv { --cols: 340px minmax(0, 3fr) minmax(0, 1fr) minmax(0, 5fr) 72px; } }
-/* веб: заголовок отзыва в две строки — колонка заголовка шире (до 490px), фото людей меньше (80px),
-   колонка под фото — по ширине подписи с должностью */
+/* веб: фото людей меньше (80px) */
 @media (min-width: 961px) { .rv { --ph: 80px; } }
-@media (min-width: 1181px) { .rv { --cols: min(490px, 51%) 128px 16px minmax(0, 1fr) 72px; } }   /* заголовку нужно 450–510px текста, чтобы все три легли ровно в две строки */
+@media (min-width: 1181px) { .rv .rv-head { padding-right: 16px; } }   /* колонки — те же, что в «Обо мне» (340px); заголовкам Ronzino 26px нужно 320–360px, чтобы все три легли ровно в две строки */
 .rv-row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: start; padding: 44px 0; border-top: 1px solid var(--line); }
 .rv-row:first-of-type { border-top-color: transparent; }
 .rv-row { transition: min-height .5s var(--ease); min-height: 0; }
@@ -382,7 +381,7 @@ img { display: block; max-width: 100%; }
   .rv-c { display: none; }
   .rv-role { max-width: 20ch; margin-top: 2px; text-wrap: balance; }
 }
-.rv-q { /* веб: 26px — как пункты навигации в левой панели */ font-family: var(--font-head); text-transform: uppercase; font-size: 26px; font-weight: 400; line-height: 1.15; letter-spacing: -.02em; color: var(--ink-50); text-wrap: balance; transition: color .6s cubic-bezier(.445, .05, .55, .95);
+.rv-q { /* веб: 26px — заголовочный размер; шрифт наборного текста (Ronzino), обычный регистр */ font-family: var(--font); text-transform: none; font-size: 26px; font-weight: 500; line-height: 1.2; letter-spacing: -.02em; color: var(--ink-50); text-wrap: balance; transition: color .6s cubic-bezier(.445, .05, .55, .95);
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }   /* заголовок — не больше трёх строк; у неактивных строк приглушён */
 .rv-row.is-on .rv-q { color: var(--ink); }
 /* кавычки крупнее текста, акцентным шрифтом: открывающая перед заголовком, закрывающая — в конце отзыва */
